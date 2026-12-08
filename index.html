@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnaldeep Singh — Interactive Media, Design &amp; Development</title>
+  <title>Arnaldeep Singh — Interactive Media &amp; Game Projects</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -49,7 +49,7 @@
     }
 
     .nav-wrap {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px 24px;
       display: flex;
@@ -87,22 +87,21 @@
 
     /* Main Container */
     main {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 52px 24px 84px;
     }
 
-    /* Section Spacing */
     section {
-      margin-bottom: 60px;
+      margin-bottom: 56px;
     }
 
     .section-head {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-head h2 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       margin-bottom: 4px;
@@ -113,24 +112,23 @@
       font-size: 0.94rem;
     }
 
-    /* 1. Personal Introduction (Hero) */
-    .hero-profile {
-      padding-bottom: 48px;
+    /* Intro */
+    .intro {
+      padding-bottom: 44px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
 
     .eyebrow {
       font-size: 0.84rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--accent);
       margin-bottom: 10px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4.2vw, 2.65rem);
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.18;
@@ -139,9 +137,9 @@
 
     .bio-text {
       color: var(--text-secondary);
-      font-size: 1.02rem;
-      max-width: 760px;
-      margin-bottom: 16px;
+      font-size: 1.01rem;
+      max-width: 750px;
+      margin-bottom: 15px;
     }
 
     .contact-strip {
@@ -149,7 +147,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px 24px;
-      margin-top: 24px;
+      margin-top: 22px;
       padding: 14px 18px;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -168,62 +166,7 @@
       text-decoration: underline;
     }
 
-    /* 2. Education & Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .skill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .skill-card h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .skill-card p {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-    }
-
-    .edu-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .edu-item h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .edu-meta {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .edu-item p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    /* 3. Clean Project Showcase (Names & Icons Only) */
+    /* Projects Overview (Names & Icons) */
     .showcase-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -318,7 +261,62 @@
       border-color: var(--accent);
     }
 
-    /* 4. Detailed Project Breakdowns (Separate Section) */
+    /* Skills & Background */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .bg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .bg-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bg-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bg-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Detailed Project Breakdowns */
     .detail-block {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -435,7 +433,7 @@
 
     /* Footer */
     footer {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 24px;
       border-top: 1px solid var(--border);
@@ -472,9 +470,8 @@
     <div class="nav-wrap">
       <a href="#" class="brand">Arnaldeep Singh</a>
       <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#project-details">Details</a>
       </nav>
     </div>
@@ -482,76 +479,34 @@
 
   <main>
     <!-- 1. Personal Introduction -->
-    <section id="about" class="hero-profile">
-      <div class="eyebrow">Personal Profile &amp; Digital Portfolio</div>
+    <section id="about" class="intro">
+      <div class="eyebrow">Ludhiana, Punjab, India</div>
       <h1>Arnaldeep Singh</h1>
       <p class="bio-text">
-        I am an undergraduate student, competitive basketball athlete, and independent interactive media developer based in Ludhiana, India. My work centers on designing clean user interfaces, building browser-based interactive systems, and refining digital media workflows through structured, hands-on practice.
+        I started making browser games out of curiosity to see how interactive rules, visuals, and user controls come together on screen. Once I began building and testing those projects, my interest naturally grew toward interactive media, interface design, and structured software creation.
       </p>
       <p class="bio-text">
-        Combining an academic foundation in humanities and computer science with athletic discipline, I approach software and visual design methodically—breaking complex ideas into clear, testable prototypes and iterating until every interaction feels intuitive.
+        That hands-on spark is why I am drawn to practical, project-based programs in interactive media, digital design, and applied computing—where I can learn structured design workflows alongside people who build things. Outside my screen work, I train and compete in basketball, which keeps my habits steady and disciplined.
       </p>
 
       <div class="contact-strip">
         <span><strong>Location:</strong> Ludhiana, Punjab, India</span>
-        <span><strong>Email:</strong> <a href="mailto:arnaldeepsingh@gmail.com">arnaldeepsingh@gmail.com</a></span>
-        <span><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">Repository &amp; Source ↗</a></span>
+        <span><strong>Email:</strong> <a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a></span>
+        <span><strong>Code:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub Repository ↗</a></span>
       </div>
     </section>
 
-    <!-- 2. Education & Core Capabilities -->
-    <section id="skills">
-      <div class="section-head">
-        <h2>Education &amp; Core Capabilities</h2>
-        <p>Academic background, technical skills, and creative discipline.</p>
-      </div>
-
-      <div class="edu-banner">
-        <div class="edu-item">
-          <h3>Bachelor of Arts (Undergraduate)</h3>
-          <div class="edu-meta">S.C.D. Government College, Ludhiana</div>
-          <p>Coursework spanning English, Sociology, Physical Education, and Health &amp; Wellness, developing strong communication and analytical skills.</p>
-        </div>
-        <div class="edu-item">
-          <h3>Senior Secondary &amp; Athletics</h3>
-          <div class="edu-meta">Grade 12 (Computer Science &amp; Physical Education)</div>
-          <p>Built early programming fundamentals alongside competitive basketball training and teamwork.</p>
-        </div>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Interactive Web Development</h3>
-          <p>Building self-contained browser applications using HTML5 Canvas, JavaScript (ES6+), and responsive CSS layouts without heavy external dependencies.</p>
-        </div>
-        <div class="skill-card">
-          <h3>Interface &amp; Visual Design</h3>
-          <p>Designing readable dark-mode dashboards, intuitive HUD elements, visual onboarding cues, and clean digital photo enhancements.</p>
-        </div>
-        <div class="skill-card">
-          <h3>Systems &amp; Pacing Logic</h3>
-          <p>Structuring progression rules, state transitions, collision/input feedback, and balanced difficulty curves through iterative testing.</p>
-        </div>
-        <div class="skill-card">
-          <h3>Digital Media &amp; Documentation</h3>
-          <p>Short-form video editing, audio-visual pacing, structured feature checklists, and clear project documentation.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Clean Project Overview (Names & Icons Only) -->
+    <!-- 2. Projects Overview (Names & Icons) -->
     <section id="projects">
       <div class="section-head">
         <h2>Projects</h2>
-        <p>Select a build to launch it directly or view its technical breakdown below.</p>
+        <p>Browser builds I have created while exploring game mechanics and user interfaces.</p>
       </div>
 
       <div class="showcase-grid">
-        <!-- Card 1: CORNER TO EMPIRE -->
         <div class="showcase-tile">
           <div class="tile-top">
             <div class="project-icon" aria-hidden="true">
-              <!-- Strategy / Grid Icon -->
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -561,20 +516,18 @@
             </div>
             <div class="tile-title">
               <h3>CORNER TO EMPIRE</h3>
-              <span>Interactive Strategy &amp; Progression</span>
+              <span>Interactive Progression Build</span>
             </div>
           </div>
           <div class="tile-actions">
-            <a href="#detail-empire" class="btn-outline">View Details</a>
+            <a href="#detail-empire" class="btn-outline">Details</a>
             <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-primary">Open Build ↗</a>
           </div>
         </div>
 
-        <!-- Card 2: Midnight Coast: Harbor Patrol -->
         <div class="showcase-tile">
           <div class="tile-top">
             <div class="project-icon" aria-hidden="true">
-              <!-- Radar / Compass Icon -->
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <circle cx="12" cy="12" r="3"></circle>
@@ -586,46 +539,85 @@
             </div>
             <div class="tile-title">
               <h3>Midnight Coast: Harbor Patrol</h3>
-              <span>Real-Time Coastal Simulation</span>
+              <span>Browser Action Simulation</span>
             </div>
           </div>
           <div class="tile-actions">
-            <a href="#detail-harbor" class="btn-outline">View Details</a>
+            <a href="#detail-harbor" class="btn-outline">Details</a>
             <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-primary">Open Build ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Detailed Project Breakdowns (Separate Section) -->
-    <section id="project-details">
+    <!-- 3. Skills & Background -->
+    <section id="skills">
       <div class="section-head">
-        <h2>Project Details &amp; Case Notes</h2>
-        <p>Architecture notes, usability solutions, and interface captures for each project.</p>
+        <h2>Skills &amp; Background</h2>
+        <p>What I work with and the academic and athletic routine behind it.</p>
       </div>
 
-      <!-- Detail 1: CORNER TO EMPIRE -->
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Browser Prototyping</h3>
+          <p>Building playable web builds with HTML5 Canvas, JavaScript, and CSS, focusing on clear controls and smooth playability.</p>
+        </div>
+        <div class="skill-card">
+          <h3>UI &amp; Visual Clarity</h3>
+          <p>Laying out dark-mode menus, readable status indicators, visual hints, and clean photo edits.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Game Pacing &amp; Testing</h3>
+          <p>Tuning round flow, difficulty steps, score/resource rules, and fixing bugs through repeated playtesting.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Media &amp; Organization</h3>
+          <p>Editing short-form video sequences, keeping project files tidy, and writing clear notes on how features work.</p>
+        </div>
+      </div>
+
+      <div class="bg-card">
+        <div class="bg-item">
+          <h3>Arya College, Ludhiana</h3>
+          <div class="bg-meta">Undergraduate Studies</div>
+          <p>Studying alongside my independent game and media projects, building reading, writing, and analytical habits.</p>
+        </div>
+        <div class="bg-item">
+          <h3>Schooling &amp; Basketball</h3>
+          <div class="bg-meta">Grade 12 (Computer Science &amp; Physical Education)</div>
+          <p>Early exposure to computer fundamentals paired with regular basketball practice and team competition.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Project Details Section -->
+    <section id="project-details">
+      <div class="section-head">
+        <h2>Project Details</h2>
+        <p>How each build works, what I improved during testing, and how it looks in action.</p>
+      </div>
+
       <article id="detail-empire" class="detail-block">
         <div class="detail-header">
           <div>
             <h3>CORNER TO EMPIRE</h3>
-            <div class="detail-meta">Interactive Strategy &amp; Progression System • HTML5 / JavaScript</div>
+            <div class="detail-meta">Browser Progression &amp; Management Build • HTML5 / JavaScript</div>
           </div>
           <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-primary">Open Live Build ↗</a>
         </div>
 
         <p class="detail-desc">
-          An interactive browser-based management and progression project centered on resource planning, structured decision loops, and clean interface navigation. Built to practice organizing multi-state application logic and maintaining consistent user feedback across screens.
+          A browser-based management and progression build focused on resource choices, step-by-step growth, and moving cleanly between screens.
         </p>
 
         <div class="design-note">
-          <strong>Design Challenge &amp; Solution:</strong> Balancing multiple progression menus without overwhelming the user required clear visual hierarchy. Key player metrics were organized into a persistent status layout with step-by-step upgrade states so every decision produces immediate, readable feedback.
+          <strong>What I Solved:</strong> Keeping track of resources and upgrades across multiple screens can get messy quickly. I grouped key numbers into a steady status layout and kept upgrade choices clear so players always see what changes next.
         </div>
 
         <ul class="details-list">
-          <li><strong>Structured Systems:</strong> Designed progression rules, resource tracking, and clear state transitions across stages.</li>
-          <li><strong>Interface Organization:</strong> Focused on readable dashboards, clear action prompts, and responsive layout behavior.</li>
-          <li><strong>Iterative Refinement:</strong> Conducted systematic testing of logic and UI flows to resolve edge cases and improve usability.</li>
+          <li>Built progression stages, resource counters, and screen transitions that work in the browser.</li>
+          <li>Refined button placement and labels so actions feel obvious without extra explanation.</li>
+          <li>Tested edge cases and state resets so repeated playthroughs behave predictably.</li>
         </ul>
 
         <div class="gallery">
@@ -634,47 +626,46 @@
               <img src="empire1.png" alt="CORNER TO EMPIRE Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="frame-fallback" style="display:none;">Screenshot: empire1.png</div>
             </div>
-            <div class="frame-caption">1. Main Interface &amp; Overview</div>
+            <div class="frame-caption">1. Main Screen &amp; Overview</div>
           </div>
           <div class="frame">
             <div class="frame-media">
               <img src="empire2.png" alt="CORNER TO EMPIRE Gameplay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="frame-fallback" style="display:none;">Screenshot: empire2.png</div>
             </div>
-            <div class="frame-caption">2. Progression &amp; Decision Systems</div>
+            <div class="frame-caption">2. Progression &amp; Choices</div>
           </div>
           <div class="frame">
             <div class="frame-media">
               <img src="empire3.png" alt="CORNER TO EMPIRE Summary" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="frame-fallback" style="display:none;">Screenshot: empire3.png</div>
             </div>
-            <div class="frame-caption">3. Status &amp; Resource Tracking</div>
+            <div class="frame-caption">3. Status &amp; Resources</div>
           </div>
         </div>
       </article>
 
-      <!-- Detail 2: Midnight Coast: Harbor Patrol -->
       <article id="detail-harbor" class="detail-block">
         <div class="detail-header">
           <div>
             <h3>Midnight Coast: Harbor Patrol</h3>
-            <div class="detail-meta">Real-Time Interactive Simulation • HTML5 Canvas / JavaScript</div>
+            <div class="detail-meta">75-Second Browser Action Build • HTML5 Canvas / JavaScript</div>
           </div>
           <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-primary">Open Live Build ↗</a>
         </div>
 
         <p class="detail-desc">
-          A self-contained 75-second interactive simulation running directly in desktop and mobile browsers without external dependencies. Designed around clear visual communication, gradual pacing, and immediate input feedback.
+          A 75-second coastal patrol game that runs directly in a browser on desktop or phone. Players aim at incoming boats and supply barrels while avoiding red mines as the pace gradually picks up.
         </p>
 
         <div class="design-note">
-          <strong>Design Challenge &amp; Solution:</strong> First-time users needed to understand target priorities within seconds without reading instructions. A three-item visual legend was placed on the start screen alongside a 3-2-1 lead-in cue and distinct hit-flash vs. water-splash feedback for every input.
+          <strong>What I Solved:</strong> New players often lose track of what to hit or avoid in fast arcade rounds. I added a quick visual legend on the start screen, a 3-2-1 lead-in, and clear hit vs. water-splash feedback on every shot.
         </div>
 
         <ul class="details-list">
-          <li><strong>Clear Onboarding:</strong> Built-in visual legend on the start screen and a guided countdown so first-time users understand the rules immediately.</li>
-          <li><strong>Three-Phase Pacing:</strong> Structured progression that begins with an accessible warm-up phase before increasing speed and complexity.</li>
-          <li><strong>Responsive Feedback:</strong> Incorporates distinct visual cues for target hits, missed inputs, hazard avoidance, and end-of-round summaries.</li>
+          <li>Paced the 75-second round across three stages so the opening feels welcoming before speeding up.</li>
+          <li>Made target types visually distinct—boats, supply barrels, and red mines—with immediate hit and miss cues.</li>
+          <li>Added an end-of-round summary with accuracy and a clean replay reset.</li>
         </ul>
 
         <div class="gallery">
@@ -683,21 +674,21 @@
               <img src="shot1.png" alt="Harbor Patrol Start Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="frame-fallback" style="display:none;">Screenshot: shot1.png</div>
             </div>
-            <div class="frame-caption">1. Start Screen &amp; Visual Guide</div>
+            <div class="frame-caption">1. Start Screen &amp; Guide</div>
           </div>
           <div class="frame">
             <div class="frame-media">
               <img src="shot2.png" alt="Harbor Patrol Active Session" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="frame-fallback" style="display:none;">Screenshot: shot2.png</div>
             </div>
-            <div class="frame-caption">2. Active Session &amp; Visual Feedback</div>
+            <div class="frame-caption">2. Active Patrol</div>
           </div>
           <div class="frame">
             <div class="frame-media">
               <img src="shot3.png" alt="Harbor Patrol Summary Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="frame-fallback" style="display:none;">Screenshot: shot3.png</div>
             </div>
-            <div class="frame-caption">3. Session Accuracy &amp; Summary</div>
+            <div class="frame-caption">3. Round Summary</div>
           </div>
         </div>
       </article>
@@ -705,8 +696,8 @@
   </main>
 
   <footer>
-    <span>Arnaldeep Singh • Ludhiana, Punjab, India</span>
-    <span><a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a> • <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub Source</a></span>
+    <span>Arnaldeep Singh • Arya College, Ludhiana</span>
+    <span><a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a> • <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub</a></span>
   </footer>
 
   <script>
