@@ -68,7 +68,8 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 22px;
     }
 
     .nav-links a {
@@ -124,6 +125,7 @@
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px 24px;
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -132,6 +134,16 @@
     .meta-bar span strong {
       color: var(--text-secondary);
       font-weight: 600;
+    }
+
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .repo-link:hover {
+      text-decoration: underline;
     }
 
     /* Sections */
@@ -208,6 +220,22 @@
       color: var(--text-secondary);
       font-size: 0.96rem;
       margin-bottom: 18px;
+    }
+
+    /* Design Note Callout */
+    .design-note {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .design-note strong {
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     .details-list {
@@ -341,7 +369,7 @@
         padding: 20px;
       }
       .nav-links {
-        gap: 16px;
+        gap: 14px;
       }
     }
   </style>
@@ -355,6 +383,7 @@
         <a href="#projects">Projects</a>
         <a href="#background">Background</a>
         <a href="#capabilities">Skills</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">Source Code ↗</a>
       </nav>
     </div>
   </header>
@@ -369,7 +398,8 @@
       </p>
       <div class="meta-bar">
         <span><strong>Location:</strong> Ludhiana, Punjab, India</span>
-        <span><strong>Focus:</strong> Browser Applications, Gameplay Systems &amp; Digital Media</span>
+        <span><strong>Focus:</strong> Interactive Web Builds, Gameplay Systems &amp; Digital Media</span>
+        <span><strong>Repository:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="repo-link js-repo-link">GitHub Project Files ↗</a></span>
       </div>
     </div>
 
@@ -396,6 +426,10 @@
           An interactive browser-based management and progression project centered on resource planning, structured decision loops, and clean interface navigation. Built to practice organizing multi-state application logic and maintaining consistent user feedback across screens.
         </p>
 
+        <div class="design-note">
+          <strong>Design Challenge &amp; Solution:</strong> Balancing multiple progression menus without overwhelming the user required clear visual hierarchy. I organized key player metrics into a persistent status layout and structured step-by-step upgrade states so every decision has immediate, readable feedback.
+        </div>
+
         <ul class="details-list">
           <li><strong>Structured Systems:</strong> Designed progression rules, resource tracking, and clear state transitions across gameplay stages.</li>
           <li><strong>Interface Organization:</strong> Focused on readable dashboards, clear action prompts, and responsive layout behavior.</li>
@@ -406,7 +440,7 @@
           <div class="frame">
             <div class="frame-media">
               <img src="empire1.png" alt="CORNER TO EMPIRE Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Optional Screenshot: empire1.png</div>
+              <div class="frame-fallback" style="display:none;">Screenshot: empire1.png</div>
             </div>
             <div class="frame-caption">1. Main Interface &amp; Overview</div>
           </div>
@@ -414,7 +448,7 @@
           <div class="frame">
             <div class="frame-media">
               <img src="empire2.png" alt="CORNER TO EMPIRE Gameplay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Optional Screenshot: empire2.png</div>
+              <div class="frame-fallback" style="display:none;">Screenshot: empire2.png</div>
             </div>
             <div class="frame-caption">2. Progression &amp; Decision Systems</div>
           </div>
@@ -422,7 +456,7 @@
           <div class="frame">
             <div class="frame-media">
               <img src="empire3.png" alt="CORNER TO EMPIRE Summary" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Optional Screenshot: empire3.png</div>
+              <div class="frame-fallback" style="display:none;">Screenshot: empire3.png</div>
             </div>
             <div class="frame-caption">3. Status &amp; Resource Tracking</div>
           </div>
@@ -444,6 +478,10 @@
         <p class="project-summary">
           A self-contained 75-second interactive simulation running directly in desktop and mobile browsers without external dependencies. Designed around clear visual communication, gradual pacing, and immediate input feedback.
         </p>
+
+        <div class="design-note">
+          <strong>Design Challenge &amp; Solution:</strong> First-time players needed to understand target priorities within seconds without reading instructions. I added a three-item visual legend on the start screen, a 3-2-1 lead-in cue, and distinct hit-flash vs. water-splash feedback for every input.
+        </div>
 
         <ul class="details-list">
           <li><strong>Clear Onboarding:</strong> Built-in visual legend on the start screen and a guided countdown so first-time users understand the rules immediately.</li>
@@ -509,8 +547,25 @@
 
   <footer>
     <span>Arnaldeep Singh • Ludhiana, Punjab, India</span>
-    <span>Interactive Media &amp; Software Portfolio</span>
+    <span><a href="https://github.com" target="_blank" rel="noopener" class="repo-link js-repo-link">GitHub Repository</a> • Interactive Media &amp; Software Portfolio</span>
   </footer>
+
+  <script>
+    // Automatically links to the matching GitHub repository when hosted on *.github.io
+    (function () {
+      var host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        var user = host.split('.')[0];
+        var parts = window.location.pathname.split('/').filter(Boolean);
+        var repoUrl = parts.length > 0
+          ? 'https://github.com/' + user + '/' + parts[0]
+          : 'https://github.com/' + user;
+        document.querySelectorAll('.js-repo-link').forEach(function (el) {
+          el.href = repoUrl;
+        });
+      }
+    })();
+  </script>
 
 </body>
 </html>
