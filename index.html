@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnaldeep Singh — Interactive Media &amp; Game Projects</title>
+  <title>Arnaldeep Singh — Interactive Media &amp; Creative Technology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #0F172A;
-      --bg-card: #162033;
-      --bg-subtle: #1D293F;
-      --accent: #38BDF8;
-      --accent-hover: #7DD3FC;
+      --bg-page: #0B1220;
+      --bg-surface: #111B2E;
+      --bg-elevated: #17233B;
+      --accent: #42C8FF;
+      --accent-hover: #7AD9FF;
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
       --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(66, 200, 255, 0.32);
     }
 
     * {
@@ -38,18 +39,18 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Navigation */
+    /* Top Bar */
     header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.94);
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
-      max-width: 900px;
+    .nav-inner {
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px 24px;
       display: flex;
@@ -58,126 +59,180 @@
       gap: 16px;
     }
 
-    .brand {
+    .wordmark {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
       text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 10px;
+    }
+
+    .wordmark-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-menu a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.15s ease;
     }
 
-    .nav-links a:hover {
+    .nav-menu a:hover {
       color: var(--text-primary);
     }
 
-    /* Main Container */
+    /* Page Container */
     main {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 52px 24px 84px;
+      padding: 60px 24px 96px;
     }
 
-    section {
-      margin-bottom: 56px;
+    /* Section Header Pattern */
+    .section-block {
+      margin-bottom: 72px;
     }
 
-    .section-head {
-      margin-bottom: 22px;
-    }
-
-    .section-head h2 {
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* Intro */
-    .intro {
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 52px;
-    }
-
-    .eyebrow {
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent);
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 10px;
     }
 
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 2.55rem);
+    .section-num {
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-      margin-bottom: 16px;
-    }
-
-    .bio-text {
-      color: var(--text-secondary);
-      font-size: 1.01rem;
-      max-width: 750px;
-      margin-bottom: 15px;
-    }
-
-    .contact-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 24px;
-      margin-top: 22px;
-      padding: 14px 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.89rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-strip a {
       color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(66, 200, 255, 0.1);
+      border: 1px solid var(--border-accent);
     }
 
-    .contact-strip a:hover {
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    /* 01. Executive Profile Header */
+    .hero {
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 64px;
+    }
+
+    .hero-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      max-width: 760px;
+      margin-bottom: 14px;
+    }
+
+    .hero-body {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .identity-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .id-cell span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .id-cell strong,
+    .id-cell a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .id-cell a {
+      color: var(--accent);
+    }
+
+    .id-cell a:hover {
       text-decoration: underline;
     }
 
-    /* Projects Overview (Names & Icons) */
-    .showcase-grid {
+    /* 02. Selected Work Index (Clean Names & Icons) */
+    .work-index {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
     }
 
-    .showcase-tile {
-      background: var(--bg-card);
+    .work-card {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      border-radius: 12px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -185,246 +240,249 @@
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .showcase-tile:hover {
-      border-color: rgba(56, 189, 248, 0.45);
+    .work-card:hover {
+      border-color: var(--border-accent);
       transform: translateY(-2px);
     }
 
-    .tile-top {
+    .work-card-head {
       display: flex;
-      align-items: center;
-      gap: 16px;
+      align-items: flex-start;
+      gap: 14px;
     }
 
-    .project-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--bg-subtle);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+    .work-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
       color: var(--accent);
+      flex-shrink: 0;
     }
 
-    .tile-title h3 {
-      font-size: 1.12rem;
+    .work-meta-title h3 {
+      font-size: 1.06rem;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
-    .tile-title span {
-      font-size: 0.84rem;
+    .work-meta-title span {
+      display: block;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
-    .tile-actions {
+    .work-card-actions {
       display: flex;
       gap: 10px;
     }
 
-    .btn-primary {
+    .btn-solid {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--accent);
-      color: #081221;
+      background: var(--accent);
+      color: #07101E;
       font-weight: 600;
-      font-size: 0.86rem;
-      padding: 9px 15px;
-      border-radius: 8px;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: 7px;
       text-decoration: none;
       transition: background-color 0.15s ease;
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
+    .btn-solid:hover {
+      background: var(--accent-hover);
     }
 
-    .btn-outline {
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: transparent;
+      background: transparent;
       color: var(--text-primary);
       border: 1px solid var(--border);
       font-weight: 500;
-      font-size: 0.86rem;
-      padding: 9px 15px;
-      border-radius: 8px;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: 7px;
       text-decoration: none;
       transition: border-color 0.15s ease;
     }
 
-    .btn-outline:hover {
+    .btn-ghost:hover {
       border-color: var(--accent);
     }
 
-    /* Skills & Background */
-    .skills-grid {
+    /* 03. Capabilities & Background */
+    .cap-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
       margin-bottom: 20px;
     }
 
-    .skill-card {
-      background: var(--bg-card);
+    .cap-item {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 11px;
+      padding: 20px;
     }
 
-    .skill-card h3 {
-      font-size: 1.02rem;
+    .cap-item h3 {
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--text-primary);
       margin-bottom: 8px;
+      color: var(--text-primary);
     }
 
-    .skill-card p {
-      font-size: 0.91rem;
+    .cap-item p {
+      font-size: 0.89rem;
       color: var(--text-secondary);
     }
 
-    .bg-card {
-      background: var(--bg-card);
+    .foundation-panel {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
     }
 
-    .bg-item h3 {
+    .foundation-col h3 {
       font-size: 1rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .bg-meta {
-      font-size: 0.85rem;
-      color: var(--accent);
+    .foundation-sub {
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
-    .bg-item p {
+    .foundation-col p {
       font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
-    /* Detailed Project Breakdowns */
-    .detail-block {
-      background: var(--bg-card);
+    /* 04. Case Studies / Project Details */
+    .case-study {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 28px;
       scroll-margin-top: 84px;
     }
 
-    .detail-header {
+    .case-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
-    .detail-header h3 {
-      font-size: 1.22rem;
+    .case-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .case-top h3 {
+      font-size: 1.28rem;
       font-weight: 700;
       margin-bottom: 3px;
     }
 
-    .detail-meta {
+    .case-stack {
       font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    .detail-desc {
+    .case-overview {
+      font-size: 0.96rem;
       color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .design-note {
-      background: var(--bg-subtle);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      padding: 13px 16px;
-      margin-bottom: 16px;
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .case-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 16px 18px;
+    }
+
+    .case-box h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .case-box p {
       font-size: 0.9rem;
       color: var(--text-secondary);
-    }
-
-    .design-note strong {
-      color: var(--text-primary);
-    }
-
-    .details-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .details-list li {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .details-list li::before {
-      content: "–";
-      color: var(--accent);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
     }
 
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 20px;
     }
 
-    .frame {
-      background: var(--bg-subtle);
+    .shot {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
     }
 
-    .frame-media {
+    .shot-media {
       aspect-ratio: 16 / 9;
-      background: #0B1220;
+      background: #080E1A;
       display: grid;
       place-items: center;
     }
 
-    .frame-media img {
+    .shot-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .frame-fallback {
+    .shot-fallback {
       padding: 12px;
       text-align: center;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .frame-caption {
+    .shot-label {
       padding: 8px 12px;
       font-size: 0.81rem;
       color: var(--text-muted);
@@ -433,14 +491,14 @@
 
     /* Footer */
     footer {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 28px 24px 48px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
@@ -454,11 +512,11 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 600px) {
-      .detail-block {
+    @media (max-width: 640px) {
+      .case-study {
         padding: 20px;
       }
-      .nav-links {
+      .nav-menu {
         gap: 14px;
       }
     }
@@ -467,68 +525,116 @@
 <body>
 
   <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand">Arnaldeep Singh</a>
-      <nav class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#project-details">Details</a>
+    <div class="nav-inner">
+      <a href="#" class="wordmark">
+        <span class="wordmark-dot"></span>
+        <span>Arnaldeep Singh</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#work">Selected Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="mailto:arnalbrar10@gmail.com">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 1. Personal Introduction -->
-    <section id="about" class="intro">
-      <div class="eyebrow">Ludhiana, Punjab, India</div>
+    <!-- 01. Personal Profile -->
+    <section class="hero">
+      <div class="hero-tag">Interactive Media, Visual Design &amp; Web Prototyping</div>
       <h1>Arnaldeep Singh</h1>
-      <p class="bio-text">
-        I started making browser games out of curiosity to see how interactive rules, visuals, and user controls come together on screen. Once I began building and testing those projects, my interest naturally grew toward interactive media, interface design, and structured software creation.
+      <p class="hero-lead">
+        Independent digital creator and undergraduate student exploring how visual design, responsive interfaces, and interactive systems come together in the browser.
       </p>
-      <p class="bio-text">
-        That hands-on spark is why I am drawn to practical, project-based programs in interactive media, digital design, and applied computing—where I can learn structured design workflows alongside people who build things. Outside my screen work, I train and compete in basketball, which keeps my habits steady and disciplined.
+      <p class="hero-body">
+        My work began with building small browser games out of curiosity—testing how layout, motion, and user feedback shape an experience. That hands-on experimentation sparked a broader creative focus in interactive media design, digital color workflows, and user-centered software, leading me toward practical, studio-style programs in interactive media and applied digital design.
       </p>
 
-      <div class="contact-strip">
-        <span><strong>Location:</strong> Ludhiana, Punjab, India</span>
-        <span><strong>Email:</strong> <a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a></span>
-        <span><strong>Code:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub Repository ↗</a></span>
+      <div class="identity-bar">
+        <div class="id-cell">
+          <span>Based In</span>
+          <strong>Ludhiana, Punjab, India</strong>
+        </div>
+        <div class="id-cell">
+          <span>Current Institution</span>
+          <strong>Arya College, Ludhiana</strong>
+        </div>
+        <div class="id-cell">
+          <span>Direct Email</span>
+          <a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a>
+        </div>
+        <div class="id-cell">
+          <span>Source Code</span>
+          <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub Repository ↗</a>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Projects Overview (Names & Icons) -->
-    <section id="projects">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <p>Browser builds I have created while exploring game mechanics and user interfaces.</p>
+    <!-- 02. Selected Work (Clean Names & Icons) -->
+    <section id="work" class="section-block">
+      <div class="section-label">
+        <span class="section-num">01</span>
+        <span class="section-kicker">Work Index</span>
       </div>
+      <h2 class="section-title">Interactive Builds &amp; Media Tools</h2>
+      <p class="section-desc">A focused collection of self-contained browser applications covering visual media editing, system design, and real-time interaction.</p>
 
-      <div class="showcase-grid">
-        <div class="showcase-tile">
-          <div class="tile-top">
-            <div class="project-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="work-index">
+        <!-- Item 1: FrameGrade -->
+        <div class="work-card">
+          <div class="work-card-head">
+            <div class="work-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+            </div>
+            <div class="work-meta-title">
+              <h3>FrameGrade</h3>
+              <span>Interactive Photo &amp; Color Studio</span>
+            </div>
+          </div>
+          <div class="work-card-actions">
+            <a href="#case-framegrade" class="btn-ghost">Case Study</a>
+            <a href="framegrade.html" target="_blank" rel="noopener" class="btn-solid">Launch Tool ↗</a>
+          </div>
+        </div>
+
+        <!-- Item 2: CORNER TO EMPIRE -->
+        <div class="work-card">
+          <div class="work-card-head">
+            <div class="work-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="3" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="14" width="7" height="7" rx="1"></rect>
                 <rect x="3" y="14" width="7" height="7" rx="1"></rect>
               </svg>
             </div>
-            <div class="tile-title">
+            <div class="work-meta-title">
               <h3>CORNER TO EMPIRE</h3>
-              <span>Interactive Progression Build</span>
+              <span>Interactive Systems &amp; Progression</span>
             </div>
           </div>
-          <div class="tile-actions">
-            <a href="#detail-empire" class="btn-outline">Details</a>
-            <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-primary">Open Build ↗</a>
+          <div class="work-card-actions">
+            <a href="#case-empire" class="btn-ghost">Case Study</a>
+            <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-solid">Launch Build ↗</a>
           </div>
         </div>
 
-        <div class="showcase-tile">
-          <div class="tile-top">
-            <div class="project-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Item 3: Midnight Coast: Harbor Patrol -->
+        <div class="work-card">
+          <div class="work-card-head">
+            <div class="work-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <circle cx="12" cy="12" r="3"></circle>
                 <line x1="12" y1="3" x2="12" y2="6"></line>
@@ -537,158 +643,219 @@
                 <line x1="18" y1="12" x2="21" y2="12"></line>
               </svg>
             </div>
-            <div class="tile-title">
+            <div class="work-meta-title">
               <h3>Midnight Coast: Harbor Patrol</h3>
-              <span>Browser Action Simulation</span>
+              <span>Real-Time Motion &amp; Pacing Build</span>
             </div>
           </div>
-          <div class="tile-actions">
-            <a href="#detail-harbor" class="btn-outline">Details</a>
-            <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-primary">Open Build ↗</a>
+          <div class="work-card-actions">
+            <a href="#case-harbor" class="btn-ghost">Case Study</a>
+            <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-solid">Launch Build ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Skills & Background -->
-    <section id="skills">
-      <div class="section-head">
-        <h2>Skills &amp; Background</h2>
-        <p>What I work with and the academic and athletic routine behind it.</p>
+    <!-- 03. Capabilities & Background -->
+    <section id="capabilities" class="section-block">
+      <div class="section-label">
+        <span class="section-num">02</span>
+        <span class="section-kicker">Profile &amp; Discipline</span>
       </div>
+      <h2 class="section-title">Capabilities &amp; Background</h2>
+      <p class="section-desc">Combining visual media craft, browser engineering, and athletic discipline.</p>
 
-      <div class="skills-grid">
-        <div class="skill-card">
+      <div class="cap-grid">
+        <div class="cap-item">
+          <h3>Interactive Media &amp; UI</h3>
+          <p>Designing responsive dark-mode layouts, tactile controls, split-screen comparisons, and intuitive visual guidance.</p>
+        </div>
+        <div class="cap-item">
           <h3>Browser Prototyping</h3>
-          <p>Building playable web builds with HTML5 Canvas, JavaScript, and CSS, focusing on clear controls and smooth playability.</p>
+          <p>Developing zero-dependency web applications with HTML5 Canvas, modern JavaScript, and CSS3 across desktop and mobile.</p>
         </div>
-        <div class="skill-card">
-          <h3>UI &amp; Visual Clarity</h3>
-          <p>Laying out dark-mode menus, readable status indicators, visual hints, and clean photo edits.</p>
+        <div class="cap-item">
+          <h3>Visual &amp; Color Workflows</h3>
+          <p>Applying tonal balance, contrast, vignette, and short-form editing principles to photography and digital media.</p>
         </div>
-        <div class="skill-card">
-          <h3>Game Pacing &amp; Testing</h3>
-          <p>Tuning round flow, difficulty steps, score/resource rules, and fixing bugs through repeated playtesting.</p>
-        </div>
-        <div class="skill-card">
-          <h3>Media &amp; Organization</h3>
-          <p>Editing short-form video sequences, keeping project files tidy, and writing clear notes on how features work.</p>
+        <div class="cap-item">
+          <h3>Iterative Testing</h3>
+          <p>Refining user flows, pacing curves, and edge-case stability through structured playtesting and documentation.</p>
         </div>
       </div>
 
-      <div class="bg-card">
-        <div class="bg-item">
+      <div class="foundation-panel">
+        <div class="foundation-col">
           <h3>Arya College, Ludhiana</h3>
-          <div class="bg-meta">Undergraduate Studies</div>
-          <p>Studying alongside my independent game and media projects, building reading, writing, and analytical habits.</p>
+          <div class="foundation-sub">Undergraduate Studies</div>
+          <p>Pursuing higher education alongside independent software and digital media projects, strengthening communication, analytical thinking, and self-directed project execution.</p>
         </div>
-        <div class="bg-item">
-          <h3>Schooling &amp; Basketball</h3>
-          <div class="bg-meta">Grade 12 (Computer Science &amp; Physical Education)</div>
-          <p>Early exposure to computer fundamentals paired with regular basketball practice and team competition.</p>
+        <div class="foundation-col">
+          <h3>Academic &amp; Athletic Routine</h3>
+          <div class="foundation-sub">Computer Science Foundation &amp; Competitive Basketball</div>
+          <p>Built early computing fundamentals in senior secondary coursework (Computer Science &amp; Physical Education) while training and competing regularly in basketball—bringing focus and consistency to creative work.</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. Project Details Section -->
-    <section id="project-details">
-      <div class="section-head">
-        <h2>Project Details</h2>
-        <p>How each build works, what I improved during testing, and how it looks in action.</p>
+    <!-- 04. Detailed Case Studies -->
+    <section id="case-studies" class="section-block">
+      <div class="section-label">
+        <span class="section-num">03</span>
+        <span class="section-kicker">Documentation</span>
       </div>
+      <h2 class="section-title">Project Case Studies</h2>
+      <p class="section-desc">Design decisions, problem-solving notes, and interface captures for each project.</p>
 
-      <article id="detail-empire" class="detail-block">
-        <div class="detail-header">
+      <!-- Case Study 1: FrameGrade -->
+      <article id="case-framegrade" class="case-study">
+          <div class="case-top">
           <div>
-            <h3>CORNER TO EMPIRE</h3>
-            <div class="detail-meta">Browser Progression &amp; Management Build • HTML5 / JavaScript</div>
+            <div class="case-badge">Interactive Media Tool</div>
+            <h3>FrameGrade — Photo &amp; Color Studio</h3>
+            <div class="case-stack">HTML5 Canvas • Real-Time Pixel Processing • Responsive Studio UI</div>
           </div>
-          <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-primary">Open Live Build ↗</a>
+          <a href="framegrade.html" target="_blank" rel="noopener" class="btn-solid">Open Live Tool ↗</a>
         </div>
 
-        <p class="detail-desc">
-          A browser-based management and progression build focused on resource choices, step-by-step growth, and moving cleanly between screens.
+        <p class="case-overview">
+          A browser-based color-grading and tonal adjustment workspace built to explore real-time image manipulation and clean studio interface layout. Users can test adjustments immediately on built-in sample compositions or upload their own photographs and export edited PNGs.
         </p>
 
-        <div class="design-note">
-          <strong>What I Solved:</strong> Keeping track of resources and upgrades across multiple screens can get messy quickly. I grouped key numbers into a steady status layout and kept upgrade choices clear so players always see what changes next.
+        <div class="case-grid">
+          <div class="case-box">
+            <h4>Design Problem</h4>
+            <p>Web-based editors often feel cluttered or require users to upload a file before seeing how controls behave.</p>
+          </div>
+          <div class="case-box">
+            <h4>Creative Solution</h4>
+            <p>Included three built-in sample scenes on load, one-click color presets, and an interactive draggable before/after split line for instant visual comparison.</p>
+          </div>
         </div>
 
-        <ul class="details-list">
-          <li>Built progression stages, resource counters, and screen transitions that work in the browser.</li>
-          <li>Refined button placement and labels so actions feel obvious without extra explanation.</li>
-          <li>Tested edge cases and state resets so repeated playthroughs behave predictably.</li>
-        </ul>
-
         <div class="gallery">
-          <div class="frame">
-            <div class="frame-media">
-              <img src="empire1.png" alt="CORNER TO EMPIRE Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Screenshot: empire1.png</div>
+          <div class="shot">
+            <div class="shot-media">
+              <img src="grade1.png" alt="FrameGrade Split-Screen Comparison" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-fallback" style="display:none;">Capture: grade1.png</div>
             </div>
-            <div class="frame-caption">1. Main Screen &amp; Overview</div>
+            <div class="shot-label">1. Split-Screen Before / After View</div>
           </div>
-          <div class="frame">
-            <div class="frame-media">
-              <img src="empire2.png" alt="CORNER TO EMPIRE Gameplay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Screenshot: empire2.png</div>
+          <div class="shot">
+            <div class="shot-media">
+              <img src="grade2.png" alt="FrameGrade Color Presets" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-fallback" style="display:none;">Capture: grade2.png</div>
             </div>
-            <div class="frame-caption">2. Progression &amp; Choices</div>
+            <div class="shot-label">2. Real-Time Sliders &amp; Look Presets</div>
           </div>
-          <div class="frame">
-            <div class="frame-media">
-              <img src="empire3.png" alt="CORNER TO EMPIRE Summary" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Screenshot: empire3.png</div>
+          <div class="shot">
+            <div class="shot-media">
+              <img src="grade3.png" alt="FrameGrade Sample Scenes" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-fallback" style="display:none;">Capture: grade3.png</div>
             </div>
-            <div class="frame-caption">3. Status &amp; Resources</div>
+            <div class="shot-label">3. Scene Switcher &amp; PNG Export</div>
           </div>
         </div>
       </article>
 
-      <article id="detail-harbor" class="detail-block">
-        <div class="detail-header">
+      <!-- Case Study 2: CORNER TO EMPIRE -->
+      <article id="case-empire" class="case-study">
+        <div class="case-top">
           <div>
-            <h3>Midnight Coast: Harbor Patrol</h3>
-            <div class="detail-meta">75-Second Browser Action Build • HTML5 Canvas / JavaScript</div>
+            <div class="case-badge">Systems &amp; Interface Architecture</div>
+            <h3>CORNER TO EMPIRE</h3>
+            <div class="case-stack">HTML5 • JavaScript • Multi-State Interface Flow</div>
           </div>
-          <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-primary">Open Live Build ↗</a>
+          <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-solid">Open Live Build ↗</a>
         </div>
 
-        <p class="detail-desc">
-          A 75-second coastal patrol game that runs directly in a browser on desktop or phone. Players aim at incoming boats and supply barrels while avoiding red mines as the pace gradually picks up.
+        <p class="case-overview">
+          An interactive progression and resource-management build focused on structured decision loops, readable status dashboards, and smooth navigation across multiple screens.
         </p>
 
-        <div class="design-note">
-          <strong>What I Solved:</strong> New players often lose track of what to hit or avoid in fast arcade rounds. I added a quick visual legend on the start screen, a 3-2-1 lead-in, and clear hit vs. water-splash feedback on every shot.
+        <div class="case-grid">
+          <div class="case-box">
+            <h4>Design Problem</h4>
+            <p>Progression systems with multiple resources can quickly confuse users when metrics and upgrade states are scattered.</p>
+          </div>
+          <div class="case-box">
+            <h4>Creative Solution</h4>
+            <p>Grouped core metrics into a persistent status layout with clear step-by-step upgrade feedback so every action shows immediate impact.</p>
+          </div>
         </div>
 
-        <ul class="details-list">
-          <li>Paced the 75-second round across three stages so the opening feels welcoming before speeding up.</li>
-          <li>Made target types visually distinct—boats, supply barrels, and red mines—with immediate hit and miss cues.</li>
-          <li>Added an end-of-round summary with accuracy and a clean replay reset.</li>
-        </ul>
+        <div class="gallery">
+          <div class="shot">
+            <div class="shot-media">
+              <img src="empire1.png" alt="CORNER TO EMPIRE Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-fallback" style="display:none;">Capture: empire1.png</div>
+            </div>
+            <div class="shot-label">1. Main Interface &amp; Overview</div>
+          </div>
+          <div class="shot">
+            <div class="shot-media">
+              <img src="empire2.png" alt="CORNER TO EMPIRE Progression" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-fallback" style="display:none;">Capture: empire2.png</div>
+            </div>
+            <div class="shot-label">2. Progression &amp; Choices</div>
+          </div>
+          <div class="shot">
+            <div class="shot-media">
+              <img src="empire3.png" alt="CORNER TO EMPIRE Resources" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-fallback" style="display:none;">Capture: empire3.png</div>
+            </div>
+            <div class="shot-label">3. Status &amp; Resource Tracking</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Study 3: Midnight Coast: Harbor Patrol -->
+      <article id="case-harbor" class="case-study">
+        <div class="case-top">
+          <div>
+            <div class="case-badge">Motion, Pacing &amp; Visual Feedback</div>
+            <h3>Midnight Coast: Harbor Patrol</h3>
+            <div class="case-stack">HTML5 Canvas • Delta-Time Animation • Web Audio Synthesis</div>
+          </div>
+          <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-solid">Open Live Build ↗</a>
+        </div>
+
+        <p class="case-overview">
+          A 75-second interactive coastal simulation engineered to run smoothly across desktop and mobile browsers. Built to practice visual onboarding, three-stage difficulty pacing, and clear hit/miss spatial feedback.
+        </p>
+
+        <div class="case-grid">
+          <div class="case-box">
+            <h4>Design Problem</h4>
+            <p>First-time users often hesitate or misread targets in timed simulations if rules require reading text instructions.</p>
+          </div>
+          <div class="case-box">
+            <h4>Creative Solution</h4>
+            <p>Designed a visual three-item legend on the start screen, a 3-2-1 lead-in cue, and distinct hit-flash vs. water-plume feedback for every input.</p>
+          </div>
+        </div>
 
         <div class="gallery">
-          <div class="frame">
-            <div class="frame-media">
+          <div class="shot">
+            <div class="shot-media">
               <img src="shot1.png" alt="Harbor Patrol Start Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Screenshot: shot1.png</div>
+              <div class="shot-fallback" style="display:none;">Capture: shot1.png</div>
             </div>
-            <div class="frame-caption">1. Start Screen &amp; Guide</div>
+            <div class="shot-label">1. Start Screen &amp; Visual Legend</div>
           </div>
-          <div class="frame">
-            <div class="frame-media">
+          <div class="shot">
+            <div class="shot-media">
               <img src="shot2.png" alt="Harbor Patrol Active Session" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Screenshot: shot2.png</div>
+              <div class="shot-fallback" style="display:none;">Capture: shot2.png</div>
             </div>
-            <div class="frame-caption">2. Active Patrol</div>
+            <div class="shot-label">2. Active Session &amp; Visual Feedback</div>
           </div>
-          <div class="frame">
-            <div class="frame-media">
+          <div class="shot">
+            <div class="shot-media">
               <img src="shot3.png" alt="Harbor Patrol Summary Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="frame-fallback" style="display:none;">Screenshot: shot3.png</div>
+              <div class="shot-fallback" style="display:none;">Capture: shot3.png</div>
             </div>
-            <div class="frame-caption">3. Round Summary</div>
+            <div class="shot-label">3. Accuracy &amp; Round Summary</div>
           </div>
         </div>
       </article>
@@ -697,7 +864,7 @@
 
   <footer>
     <span>Arnaldeep Singh • Arya College, Ludhiana</span>
-    <span><a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a> • <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub</a></span>
+    <span><a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a> • <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub Repository</a></span>
   </footer>
 
   <script>
