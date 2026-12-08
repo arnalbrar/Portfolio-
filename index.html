@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnaldeep Singh — Interactive Media &amp; Software Portfolio</title>
+  <title>Arnaldeep Singh — Interactive Media, Design &amp; Development</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -38,7 +38,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    /* Navigation */
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(15, 23, 42, 0.94);
@@ -49,7 +49,7 @@
     }
 
     .nav-wrap {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 16px 24px;
       display: flex;
@@ -70,6 +70,7 @@
       display: flex;
       align-items: center;
       gap: 22px;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -86,69 +87,14 @@
 
     /* Main Container */
     main {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 52px 24px 84px;
     }
 
-    /* Profile Header */
-    .profile-header {
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
-    }
-
-    .eyebrow {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .lead {
-      color: var(--text-secondary);
-      font-size: 1.03rem;
-      max-width: 720px;
-      margin-bottom: 24px;
-    }
-
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 24px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .meta-bar span strong {
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .repo-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .repo-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Sections */
+    /* Section Spacing */
     section {
-      margin-bottom: 52px;
+      margin-bottom: 60px;
     }
 
     .section-head {
@@ -167,87 +113,271 @@
       font-size: 0.94rem;
     }
 
-    /* Project Cards */
-    .project {
+    /* 1. Personal Introduction (Hero) */
+    .hero-profile {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .eyebrow {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .bio-text {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 760px;
+      margin-bottom: 16px;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-strip a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-strip a:hover {
+      text-decoration: underline;
+    }
+
+    /* 2. Education & Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .edu-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .edu-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* 3. Clean Project Showcase (Names & Icons Only) */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .showcase-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .showcase-tile:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .tile-title h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .tile-title span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .tile-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      color: #081221;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    /* 4. Detailed Project Breakdowns (Separate Section) */
+    .detail-block {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 28px;
       margin-bottom: 24px;
+      scroll-margin-top: 84px;
     }
 
-    .project-top {
+    .detail-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 14px;
     }
 
-    .project-title h3 {
+    .detail-header h3 {
       font-size: 1.22rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .project-sub {
-      font-size: 0.86rem;
+    .detail-meta {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-weight: 500;
     }
 
-    .btn-demo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--accent);
-      color: #081221;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-demo:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .project-summary {
+    .detail-desc {
       color: var(--text-secondary);
-      font-size: 0.96rem;
-      margin-bottom: 18px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
-    /* Design Note Callout */
     .design-note {
       background: var(--bg-subtle);
       border-left: 3px solid var(--accent);
       border-radius: 0 8px 8px 0;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      font-size: 0.91rem;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
     .design-note strong {
       color: var(--text-primary);
-      font-weight: 600;
     }
 
     .details-list {
       list-style: none;
       display: grid;
-      gap: 9px;
-      padding-top: 16px;
+      gap: 8px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .details-list li {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text-secondary);
       padding-left: 16px;
       position: relative;
@@ -261,12 +391,11 @@
       left: 0;
     }
 
-    /* Screenshot Row */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     .frame {
@@ -299,60 +428,14 @@
 
     .frame-caption {
       padding: 8px 12px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
     }
 
-    /* Two-Column Info Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .info-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .info-box h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .info-box p {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-    }
-
-    .info-box ul {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-    }
-
-    .info-box li {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .info-box li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
-    }
-
     /* Footer */
     footer {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 24px;
       border-top: 1px solid var(--border);
@@ -364,8 +447,17 @@
       color: var(--text-muted);
     }
 
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 600px) {
-      .project {
+      .detail-block {
         padding: 20px;
       }
       .nav-links {
@@ -380,60 +472,160 @@
     <div class="nav-wrap">
       <a href="#" class="brand">Arnaldeep Singh</a>
       <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#background">Background</a>
-        <a href="#capabilities">Skills</a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">Source Code ↗</a>
+        <a href="#project-details">Details</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Formal Profile Intro -->
-    <div class="profile-header">
-      <div class="eyebrow">Interactive Media &amp; Software Portfolio</div>
+    <!-- 1. Personal Introduction -->
+    <section id="about" class="hero-profile">
+      <div class="eyebrow">Personal Profile &amp; Digital Portfolio</div>
       <h1>Arnaldeep Singh</h1>
-      <p class="lead">
-        Undergraduate student and independent developer based in Ludhiana, India. I design and build browser-based interactive applications and game systems with a focus on clean user interfaces, structured logic, and responsive design.
+      <p class="bio-text">
+        I am an undergraduate student, competitive basketball athlete, and independent interactive media developer based in Ludhiana, India. My work centers on designing clean user interfaces, building browser-based interactive systems, and refining digital media workflows through structured, hands-on practice.
       </p>
-      <div class="meta-bar">
-        <span><strong>Location:</strong> Ludhiana, Punjab, India</span>
-        <span><strong>Focus:</strong> Interactive Web Builds, Gameplay Systems &amp; Digital Media</span>
-        <span><strong>Repository:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="repo-link js-repo-link">GitHub Project Files ↗</a></span>
-      </div>
-    </div>
+      <p class="bio-text">
+        Combining an academic foundation in humanities and computer science with athletic discipline, I approach software and visual design methodically—breaking complex ideas into clear, testable prototypes and iterating until every interaction feels intuitive.
+      </p>
 
-    <!-- Projects Section -->
+      <div class="contact-strip">
+        <span><strong>Location:</strong> Ludhiana, Punjab, India</span>
+        <span><strong>Email:</strong> <a href="mailto:arnaldeepsingh@gmail.com">arnaldeepsingh@gmail.com</a></span>
+        <span><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">Repository &amp; Source ↗</a></span>
+      </div>
+    </section>
+
+    <!-- 2. Education & Core Capabilities -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Education &amp; Core Capabilities</h2>
+        <p>Academic background, technical skills, and creative discipline.</p>
+      </div>
+
+      <div class="edu-banner">
+        <div class="edu-item">
+          <h3>Bachelor of Arts (Undergraduate)</h3>
+          <div class="edu-meta">S.C.D. Government College, Ludhiana</div>
+          <p>Coursework spanning English, Sociology, Physical Education, and Health &amp; Wellness, developing strong communication and analytical skills.</p>
+        </div>
+        <div class="edu-item">
+          <h3>Senior Secondary &amp; Athletics</h3>
+          <div class="edu-meta">Grade 12 (Computer Science &amp; Physical Education)</div>
+          <p>Built early programming fundamentals alongside competitive basketball training and teamwork.</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Interactive Web Development</h3>
+          <p>Building self-contained browser applications using HTML5 Canvas, JavaScript (ES6+), and responsive CSS layouts without heavy external dependencies.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Interface &amp; Visual Design</h3>
+          <p>Designing readable dark-mode dashboards, intuitive HUD elements, visual onboarding cues, and clean digital photo enhancements.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Systems &amp; Pacing Logic</h3>
+          <p>Structuring progression rules, state transitions, collision/input feedback, and balanced difficulty curves through iterative testing.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Digital Media &amp; Documentation</h3>
+          <p>Short-form video editing, audio-visual pacing, structured feature checklists, and clear project documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Clean Project Overview (Names & Icons Only) -->
     <section id="projects">
       <div class="section-head">
-        <h2>Selected Projects</h2>
-        <p>Self-contained interactive builds developed to practice software structure, user interface clarity, and iterative testing.</p>
+        <h2>Projects</h2>
+        <p>Select a build to launch it directly or view its technical breakdown below.</p>
       </div>
 
-      <!-- Project 1: CORNER TO EMPIRE -->
-      <article class="project">
-        <div class="project-top">
-          <div class="project-title">
-            <h3>CORNER TO EMPIRE</h3>
-            <div class="project-sub">Interactive Strategy &amp; Progression System • HTML5 / JavaScript</div>
+      <div class="showcase-grid">
+        <!-- Card 1: CORNER TO EMPIRE -->
+        <div class="showcase-tile">
+          <div class="tile-top">
+            <div class="project-icon" aria-hidden="true">
+              <!-- Strategy / Grid Icon -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <div class="tile-title">
+              <h3>CORNER TO EMPIRE</h3>
+              <span>Interactive Strategy &amp; Progression</span>
+            </div>
           </div>
-          <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-demo">
-            Open Live Build ↗
-          </a>
+          <div class="tile-actions">
+            <a href="#detail-empire" class="btn-outline">View Details</a>
+            <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-primary">Open Build ↗</a>
+          </div>
         </div>
 
-        <p class="project-summary">
+        <!-- Card 2: Midnight Coast: Harbor Patrol -->
+        <div class="showcase-tile">
+          <div class="tile-top">
+            <div class="project-icon" aria-hidden="true">
+              <!-- Radar / Compass Icon -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="12" y1="3" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="21"></line>
+                <line x1="3" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="21" y2="12"></line>
+              </svg>
+            </div>
+            <div class="tile-title">
+              <h3>Midnight Coast: Harbor Patrol</h3>
+              <span>Real-Time Coastal Simulation</span>
+            </div>
+          </div>
+          <div class="tile-actions">
+            <a href="#detail-harbor" class="btn-outline">View Details</a>
+            <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-primary">Open Build ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Detailed Project Breakdowns (Separate Section) -->
+    <section id="project-details">
+      <div class="section-head">
+        <h2>Project Details &amp; Case Notes</h2>
+        <p>Architecture notes, usability solutions, and interface captures for each project.</p>
+      </div>
+
+      <!-- Detail 1: CORNER TO EMPIRE -->
+      <article id="detail-empire" class="detail-block">
+        <div class="detail-header">
+          <div>
+            <h3>CORNER TO EMPIRE</h3>
+            <div class="detail-meta">Interactive Strategy &amp; Progression System • HTML5 / JavaScript</div>
+          </div>
+          <a href="corner-to-empire.html" target="_blank" rel="noopener" class="btn-primary">Open Live Build ↗</a>
+        </div>
+
+        <p class="detail-desc">
           An interactive browser-based management and progression project centered on resource planning, structured decision loops, and clean interface navigation. Built to practice organizing multi-state application logic and maintaining consistent user feedback across screens.
         </p>
 
         <div class="design-note">
-          <strong>Design Challenge &amp; Solution:</strong> Balancing multiple progression menus without overwhelming the user required clear visual hierarchy. I organized key player metrics into a persistent status layout and structured step-by-step upgrade states so every decision has immediate, readable feedback.
+          <strong>Design Challenge &amp; Solution:</strong> Balancing multiple progression menus without overwhelming the user required clear visual hierarchy. Key player metrics were organized into a persistent status layout with step-by-step upgrade states so every decision produces immediate, readable feedback.
         </div>
 
         <ul class="details-list">
-          <li><strong>Structured Systems:</strong> Designed progression rules, resource tracking, and clear state transitions across gameplay stages.</li>
+          <li><strong>Structured Systems:</strong> Designed progression rules, resource tracking, and clear state transitions across stages.</li>
           <li><strong>Interface Organization:</strong> Focused on readable dashboards, clear action prompts, and responsive layout behavior.</li>
-          <li><strong>Iterative Refinement:</strong> Conducted systematic testing of game logic and UI flows to resolve edge cases and improve usability.</li>
+          <li><strong>Iterative Refinement:</strong> Conducted systematic testing of logic and UI flows to resolve edge cases and improve usability.</li>
         </ul>
 
         <div class="gallery">
@@ -444,7 +636,6 @@
             </div>
             <div class="frame-caption">1. Main Interface &amp; Overview</div>
           </div>
-
           <div class="frame">
             <div class="frame-media">
               <img src="empire2.png" alt="CORNER TO EMPIRE Gameplay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -452,7 +643,6 @@
             </div>
             <div class="frame-caption">2. Progression &amp; Decision Systems</div>
           </div>
-
           <div class="frame">
             <div class="frame-media">
               <img src="empire3.png" alt="CORNER TO EMPIRE Summary" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -463,30 +653,28 @@
         </div>
       </article>
 
-      <!-- Project 2: Midnight Coast: Harbor Patrol -->
-      <article class="project">
-        <div class="project-top">
-          <div class="project-title">
+      <!-- Detail 2: Midnight Coast: Harbor Patrol -->
+      <article id="detail-harbor" class="detail-block">
+        <div class="detail-header">
+          <div>
             <h3>Midnight Coast: Harbor Patrol</h3>
-            <div class="project-sub">Real-Time Interactive Simulation • HTML5 Canvas / JavaScript</div>
+            <div class="detail-meta">Real-Time Interactive Simulation • HTML5 Canvas / JavaScript</div>
           </div>
-          <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-demo">
-            Open Live Build ↗
-          </a>
+          <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn-primary">Open Live Build ↗</a>
         </div>
 
-        <p class="project-summary">
+        <p class="detail-desc">
           A self-contained 75-second interactive simulation running directly in desktop and mobile browsers without external dependencies. Designed around clear visual communication, gradual pacing, and immediate input feedback.
         </p>
 
         <div class="design-note">
-          <strong>Design Challenge &amp; Solution:</strong> First-time players needed to understand target priorities within seconds without reading instructions. I added a three-item visual legend on the start screen, a 3-2-1 lead-in cue, and distinct hit-flash vs. water-splash feedback for every input.
+          <strong>Design Challenge &amp; Solution:</strong> First-time users needed to understand target priorities within seconds without reading instructions. A three-item visual legend was placed on the start screen alongside a 3-2-1 lead-in cue and distinct hit-flash vs. water-splash feedback for every input.
         </div>
 
         <ul class="details-list">
           <li><strong>Clear Onboarding:</strong> Built-in visual legend on the start screen and a guided countdown so first-time users understand the rules immediately.</li>
           <li><strong>Three-Phase Pacing:</strong> Structured progression that begins with an accessible warm-up phase before increasing speed and complexity.</li>
-          <li><strong>Responsive Feedback:</strong> Incorporates distinct visual cues for target hits, missed inputs, hazard avoidance, and end-of-round performance summaries.</li>
+          <li><strong>Responsive Feedback:</strong> Incorporates distinct visual cues for target hits, missed inputs, hazard avoidance, and end-of-round summaries.</li>
         </ul>
 
         <div class="gallery">
@@ -497,7 +685,6 @@
             </div>
             <div class="frame-caption">1. Start Screen &amp; Visual Guide</div>
           </div>
-
           <div class="frame">
             <div class="frame-media">
               <img src="shot2.png" alt="Harbor Patrol Active Session" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -505,7 +692,6 @@
             </div>
             <div class="frame-caption">2. Active Session &amp; Visual Feedback</div>
           </div>
-
           <div class="frame">
             <div class="frame-media">
               <img src="shot3.png" alt="Harbor Patrol Summary Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -516,42 +702,14 @@
         </div>
       </article>
     </section>
-
-    <!-- Background & Skills -->
-    <section id="background">
-      <div class="section-head">
-        <h2>Education &amp; Capabilities</h2>
-        <p>Academic foundation, technical tools, and disciplined practice.</p>
-      </div>
-
-      <div class="info-grid">
-        <div class="info-box">
-          <h3>Academic &amp; Athletic Background</h3>
-          <p>
-            Currently pursuing a Bachelor of Arts at S.C.D. Government College in Ludhiana, following higher secondary coursework that included Computer Science and Physical Education. Alongside academics, I train and compete regularly in basketball—bringing the same focus, consistency, and structured improvement to software and media projects.
-          </p>
-        </div>
-
-        <div class="info-box" id="capabilities">
-          <h3>Technical &amp; Creative Skills</h3>
-          <ul>
-            <li><strong>Web &amp; Interactive Development:</strong> HTML5 Canvas, JavaScript (ES6+), CSS3, and single-page application structure.</li>
-            <li><strong>System &amp; UI Design:</strong> State management, difficulty pacing, clear HUD layouts, and responsive mobile/desktop support.</li>
-            <li><strong>Digital Media Production:</strong> Short-form video editing, visual layout consistency, and asset preparation.</li>
-            <li><strong>Quality &amp; Testing:</strong> Iterative prototyping, bug resolution, and structured project documentation.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <span>Arnaldeep Singh • Ludhiana, Punjab, India</span>
-    <span><a href="https://github.com" target="_blank" rel="noopener" class="repo-link js-repo-link">GitHub Repository</a> • Interactive Media &amp; Software Portfolio</span>
+    <span><a href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a> • <a href="https://github.com" target="_blank" rel="noopener" class="js-repo-link">GitHub Source</a></span>
   </footer>
 
   <script>
-    // Automatically links to the matching GitHub repository when hosted on *.github.io
     (function () {
       var host = window.location.hostname;
       if (host.endsWith('.github.io')) {
