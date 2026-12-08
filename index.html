@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnaldeep Singh — Game Development &amp; Interactive Media Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0B1220;
+      --bg-card: #111B2E;
+      --bg-card-alt: #16233B;
+      --accent-blue: #42C8FF;
+      --accent-blue-hover: #6BD6FF;
+      --text-white: #FFFFFF;
+      --text-muted: #A9B8D1;
+      --border-subtle: rgba(66, 200, 255, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-navy);
+      color: var(--text-white);
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 18, 32, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(66, 200, 255, 0.2), rgba(66, 200, 255, 0.05));
+      border: 1.5px solid var(--accent-blue);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent-blue);
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-blue);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(66, 200, 255, 0.12);
+      border: 1px solid rgba(66, 200, 255, 0.35);
+      color: var(--accent-blue);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--accent-blue);
+    }
+
+    .hero-summary {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #07101D;
+      box-shadow: 0 8px 24px rgba(66, 200, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    /* Section Headings */
+    section {
+      padding-top: 56px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Featured Project Card */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .project-title-group h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+
+    .project-meta {
+      color: var(--accent-blue);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .highlight-box {
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .highlight-box h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .highlight-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Screenshot Gallery */
+    .screenshots-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .shot-card {
+      background: #09101C;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(145deg, #0D172A, #13223D);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-placeholder {
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .shot-placeholder strong {
+      display: block;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .shot-caption {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Academic & Skills Connection */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .info-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--text-white);
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-card li::before {
+      content: "▸ ";
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .project-card {
+        padding: 22px;
+      }
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-mark">AS</div>
+        <span class="brand-name">Arnaldeep Singh</span>
+      </a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#background">Academic Path</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">Game Development &amp; Interactive Media Portfolio</div>
+      <h1>Building playable browser games &amp; <span>interactive systems.</span></h1>
+      <p class="hero-summary">
+        I am <strong>Arnaldeep Singh</strong>, an undergraduate student and independent game developer based in Ludhiana, India. Alongside my Bachelor of Arts studies and competitive basketball training, I design and prototype browser-based games and structured gameplay systems in preparation for post-secondary studies in Canada.
+      </p>
+      <div class="hero-actions">
+        <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn btn-primary">
+          ▶ Play Live Prototype: Harbor Patrol
+        </a>
+        <a href="#projects" class="btn btn-secondary">
+          Explore Projects
+        </a>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Selected Independent Projects</h2>
+        <p>Self-contained prototypes and systems built to practice clean state management, responsive UI, and gameplay pacing.</p>
+      </div>
+
+      <!-- Project 1: Midnight Coast: Harbor Patrol -->
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>Midnight Coast: Harbor Patrol</h3>
+            <div class="project-meta">HTML5 Canvas / JavaScript / CSS • Prototyped in Google AI Studio</div>
+          </div>
+          <a href="harbor-patrol.html" target="_blank" rel="noopener" class="btn btn-primary">
+            ▶ Play in Browser
+          </a>
+        </div>
+
+        <p class="project-desc">
+          A self-contained, browser-playable coastal defense prototype designed around a clear 75-second patrol loop. Players track and intercept incoming smuggler skiffs, collect floating supply barrels for hull repair or rapid-fire boosts, and avoid crimson naval mines across three escalating difficulty phases.
+        </p>
+
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <h4>3-Phase Wave Pacing</h4>
+            <p>Structured 75-second progression shifting smoothly from a relaxed warm-up phase into active multi-lane patrols.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Immediate Visual Clarity</h4>
+            <p>Start-screen target legend, 3-2-1 guided lead-in, white hit-flash feedback, water-plume miss rings, and distinct crimson hazard mines.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Modular Game Loop</h4>
+            <p>Delta-time (dt) animation loop with clean state transitions (Start, Active Patrol, Pause, Rank Summary) and zero external asset dependencies.</p>
+          </div>
+        </div>
+
+        <div class="screenshots-label">Prototype Screenshots</div>
+        <div class="screenshots-grid">
+          <div class="shot-card">
+            <div class="shot-frame">
+              <img src="shot1.png" alt="Midnight Coast: Harbor Patrol Start Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-placeholder" style="display:none;">
+                <strong>Slot 1: shot1.png</strong>
+                Upload Start Screen screenshot showing target legend
+              </div>
+            </div>
+            <div class="shot-caption">1. Start Screen &amp; Visual Target Guide</div>
+          </div>
+
+          <div class="shot-card">
+            <div class="shot-frame">
+              <img src="shot2.png" alt="Midnight Coast: Harbor Patrol Active Gameplay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-placeholder" style="display:none;">
+                <strong>Slot 2: shot2.png</strong>
+                Upload Active Gameplay screenshot showing turret &amp; harbor waves
+              </div>
+            </div>
+            <div class="shot-caption">2. Active 75s Patrol &amp; Hit Feedback</div>
+          </div>
+
+          <div class="shot-card">
+            <div class="shot-frame">
+              <img src="shot3.png" alt="Midnight Coast: Harbor Patrol Rank Summary" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="shot-placeholder" style="display:none;">
+                <strong>Slot 3: shot3.png</strong>
+                Upload End-of-Round Rank &amp; Accuracy Summary screenshot
+              </div>
+            </div>
+            <div class="shot-caption">3. Patrol Rank &amp; Accuracy Summary</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: CORNER TO EMPIRE -->
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>CORNER TO EMPIRE</h3>
+            <div class="project-meta">Independent Game Development Project • Systems Architecture &amp; UI</div>
+          </div>
+        </div>
+
+        <p class="project-desc">
+          An ongoing independent game development project focused on progression systems, core gameplay mechanics, user interface flows, and structured codebase documentation. Developing this project has strengthened my ability to plan multi-part software architecture, audit game logic, and iterate on player feedback.
+        </p>
+
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <h4>Systems &amp; Logic Design</h4>
+            <p>Structured progression mechanics, resource balancing, and modular game state organization.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Codebase &amp; Asset Audits</h4>
+            <p>Conducted systematic reviews of UI layouts, mechanics, and project documentation to keep implementation clean and maintainable.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Iterative Development</h4>
+            <p>Combines long-term systems planning with rapid vertical-slice prototyping to test mechanics early.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Academic & Career Path -->
+    <section id="background">
+      <div class="section-header">
+        <h2>Academic &amp; Career Direction</h2>
+        <p>Connecting hands-on digital media prototyping with structured post-secondary education in Canada.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Current Academic &amp; Athletic Background</h3>
+          <p>
+            Currently pursuing a Bachelor of Arts at S.C.D. Government College in Ludhiana, Punjab, following senior secondary studies that included Computer Science and Physical Education &amp; Sports. Outside the classroom, I compete and train regularly as a basketball athlete—building the same discipline, teamwork, and iterative mindset I bring to software and game prototyping.
+          </p>
+        </div>
+
+        <div class="info-card" id="skills">
+          <h3>Core Technical &amp; Creative Skills</h3>
+          <ul>
+            <li><strong>Game Prototyping:</strong> HTML5 Canvas, JavaScript (ES6+), CSS3, and AI-assisted rapid prototyping workflows (Google AI Studio).</li>
+            <li><strong>Gameplay Systems:</strong> Finite state machines, collision/hit detection, delta-time loops, and difficulty pacing.</li>
+            <li><strong>UI &amp; Visual Design:</strong> Clean dark-mode interfaces, readable HUD layouts, and short-form digital media editing.</li>
+            <li><strong>Documentation:</strong> Structured project scoping, feature checklists, and iterative bug resolution.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Arnaldeep Singh • Ludhiana, Punjab, India</span>
+    <span>Independent Game Development &amp; Interactive Media Portfolio</span>
+  </footer>
+
+</body>
+</html>
