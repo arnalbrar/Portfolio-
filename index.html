@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnaldeep Singh | Interactive Media &amp; Game Development Portfolio</title>
+  <title>Arnaldeep Singh | Independent Game &amp; Web Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
       color: var(--accent);
     }
 
-    /* Layout Containers */
+    /* Layout */
     main {
       max-width: 1040px;
       margin: 0 auto;
@@ -93,7 +93,7 @@
     }
 
     section {
-      padding: 4.5rem 0;
+      padding: 4rem 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -108,19 +108,18 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     h2 {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
-      margin-bottom: 1.5rem;
-      color: var(--text-primary);
+      margin-bottom: 1.25rem;
     }
 
-    /* Hero / Introduction */
+    /* Hero */
     .hero {
-      padding: 5.5rem 0 4.5rem;
+      padding: 5rem 0 4rem;
     }
 
     .hero-eyebrow {
@@ -136,177 +135,97 @@
       font-size: clamp(2.1rem, 4.5vw, 3rem);
       font-weight: 700;
       line-height: 1.18;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .hero-lead {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--text-secondary);
-      max-width: 760px;
-      margin-bottom: 2rem;
+      max-width: 720px;
+      margin-bottom: 1.75rem;
     }
 
-    .hero-meta {
+    .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
+      gap: 0.75rem;
     }
 
-    .hero-meta strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Creative & Technical Direction Statement */
-    .statement-box {
+    .tag {
       background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      padding: 2rem;
-    }
-
-    .statement-box p {
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
-
-    .statement-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Core Competencies Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .skill-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    .skill-card ul {
-      list-style: none;
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-    }
-
-    .skill-card li {
-      margin-bottom: 0.45rem;
-      padding-left: 1rem;
-      position: relative;
-    }
-
-    .skill-card li::before {
-      content: "•";
-      color: var(--accent);
-      position: absolute;
-      left: 0;
-    }
-
-    /* Project Index (Names & Icons First) */
-    .project-index {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .index-tile {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      text-decoration: none;
       color: var(--text-primary);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
     }
 
-    .index-tile:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .project-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: var(--accent-muted);
-      border: 1px solid rgba(66, 200, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-
-    .index-tile-title {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      font-size: 1.05rem;
-    }
-
-    /* Detailed Project Specifications */
-    .project-detail {
+    /* Project Cards */
+    .project-card {
       background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 2rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
     }
 
-    .project-detail:last-child {
+    .project-card:last-child {
       margin-bottom: 0;
     }
 
-    .project-header {
+    .project-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1rem;
     }
 
-    .project-title-group {
+    .project-title {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
-    .project-header h3 {
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--accent-muted);
+      border: 1px solid rgba(66, 200, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .project-top h3 {
       font-size: 1.35rem;
       font-weight: 700;
     }
 
+    .badge-featured {
+      background: var(--accent-muted);
+      color: var(--accent);
+      border: 1px solid rgba(66, 200, 255, 0.35);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+    }
+
     .btn-link {
       display: inline-block;
-      padding: 0.55rem 1.15rem;
-      background: transparent;
+      padding: 0.5rem 1.1rem;
       border: 1px solid var(--accent);
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       border-radius: 6px;
       transition: background 0.2s ease, color 0.2s ease;
@@ -317,126 +236,143 @@
       color: var(--bg-primary);
     }
 
-    .project-body p {
+    .project-desc {
       color: var(--text-secondary);
-      margin-bottom: 1.25rem;
       font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+      max-width: 780px;
     }
 
-    .spec-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
+    /* Embedded Live Demos */
+    .demo-wrapper {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
     }
 
-    .spec-item span {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .demo-bar {
+      background: var(--bg-card);
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .demo-bar strong {
       color: var(--accent);
       font-weight: 600;
-      margin-bottom: 0.25rem;
     }
 
-    .spec-item p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-primary);
-    }
-
-    /* Dedicated Visual Documentation / Screenshots Section */
-    .gallery-intro {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      max-width: 720px;
-      margin-bottom: 2rem;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .gallery-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .gallery-frame {
-      position: relative;
+    .demo-iframe {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #0E1729 0%, #162540 100%);
-      border-bottom: 1px solid var(--border-subtle);
+      height: 520px;
+      border: none;
+      display: block;
+      background: #070C16;
+    }
+
+    /* Color Grading Interactive Studio */
+    .grader-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .grader-preview {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #070C16;
+      border: 1px solid var(--border-subtle);
+      min-height: 300px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
-    .gallery-frame img {
+    .grader-preview canvas {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .frame-fallback {
-      padding: 1.5rem;
-      text-align: center;
+    .grader-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-    }
-
-    .frame-fallback-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: var(--accent-muted);
-      padding: 0.3rem 0.7rem;
-      border-radius: 4px;
-      margin-bottom: 0.6rem;
-    }
-
-    .frame-fallback p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .gallery-caption {
-      padding: 1.25rem 1.5rem;
-    }
-
-    .gallery-caption h3 {
-      font-size: 1.02rem;
-      font-weight: 600;
       margin-bottom: 0.35rem;
+    }
+
+    .control-group label span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
+      padding: 0.4rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .gallery-caption p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* Footer / Contact */
+    .upload-label {
+      display: inline-block;
+      text-align: center;
+      padding: 0.55rem 0.9rem;
+      background: var(--accent-muted);
+      border: 1px solid rgba(66, 200, 255, 0.35);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .upload-label input {
+      display: none;
+    }
+
+    /* Footer */
     footer {
       background: var(--bg-secondary);
       border-top: 1px solid var(--border-subtle);
-      padding: 3rem 1.5rem;
-      margin-top: 2rem;
+      padding: 2.75rem 1.5rem;
     }
 
     .footer-inner {
@@ -446,15 +382,10 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
     }
 
-    .footer-info h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .footer-info p {
+    .footer-inner p {
       color: var(--text-secondary);
       font-size: 0.9rem;
     }
@@ -464,23 +395,17 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.98rem;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
     }
 
-    .contact-email:hover {
-      border-color: var(--accent);
-    }
-
-    @media (max-width: 680px) {
+    @media (max-width: 780px) {
+      .grader-grid {
+        grid-template-columns: 1fr;
+      }
       nav {
         display: none;
       }
-      .hero {
-        padding: 3.5rem 0 3rem;
-      }
-      section {
-        padding: 3rem 0;
+      .demo-iframe {
+        height: 440px;
       }
     }
   </style>
@@ -491,161 +416,108 @@
     <div class="nav-container">
       <a href="#" class="brand">ARNALDEEP<span>.</span></a>
       <nav>
-        <a href="#profile">Profile</a>
-        <a href="#competencies">Competencies</a>
-        <a href="#projects">Projects</a>
-        <a href="#documentation">Visual Documentation</a>
+        <a href="#work">Featured Work</a>
+        <a href="#games">Game Demos</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Profile & Creative Focus -->
-    <section id="profile" class="hero">
-      <div class="hero-eyebrow">Interactive Media &amp; Game Development Portfolio</div>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Independent Game &amp; Web Developer</div>
       <h1>Arnaldeep Singh</h1>
       <p class="hero-lead">
-        Independent browser-game developer and interactive media creator focused on playable system design, real-time user interfaces, and atmospheric visual presentation. Building standalone web prototypes sparked my commitment to formal post-secondary study in Interactive Media Design, combining front-end programming with structured visual storytelling and digital media production.
+        Independent developer building browser-based games, real-time web applications, and custom visual tools using HTML5, CSS, and JavaScript. Focused on responsive mechanics, clean interfaces, and interactive browser experiences.
       </p>
-      <div class="hero-meta">
-        <div><strong>Discipline:</strong> Independent Game &amp; Web Prototyping</div>
-        <div><strong>Target Program:</strong> Interactive Media Design (May 2027)</div>
-        <div><strong>Primary Focus:</strong> Game Systems, UI/UX &amp; Interactive Design</div>
+      <div class="hero-tags">
+        <span class="tag">Browser Game Development</span>
+        <span class="tag">Web Application Development</span>
+        <span class="tag">Real-Time Color Grading Tools</span>
+        <span class="tag">HTML5 / CSS3 / JavaScript</span>
       </div>
     </section>
 
-    <!-- Motivation Statement -->
-    <section aria-labelledby="motivation-heading">
-      <span class="section-label">Creative &amp; Technical Direction</span>
-      <h2 id="motivation-heading">From Independent Game Prototyping to Interactive Media</h2>
-      <div class="statement-box">
-        <p>
-          My entry into digital design began through hands-on experimentation with browser-based game development. Designing game loops, balancing round pacing, and building responsive HUD interfaces demonstrated how tightly visual communication and user interaction depend on one another.
-        </p>
-        <p>
-          This practical experience motivated my decision to pursue formal studies in Interactive Media Design. My objective is to expand beyond standalone prototypes into comprehensive digital media production—mastering motion graphics, web architecture, visual composition, and user-centered design workflows.
-        </p>
-      </div>
-    </section>
+    <!-- Featured Web App: Color Grading Studio -->
+    <section id="work">
+      <span class="section-label">Featured Web Application</span>
+      <h2>Color Grading App</h2>
 
-    <!-- Core Competencies -->
-    <section id="competencies">
-      <span class="section-label">Technical &amp; Design Foundation</span>
-      <h2>Core Competencies</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Interactive Systems</h3>
-          <ul>
-            <li>Game loop &amp; state management</li>
-            <li>Pacing &amp; difficulty progression</li>
-            <li>Collision &amp; target mechanics</li>
-            <li>Browser-based rapid prototyping</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3>Front-End &amp; Web</h3>
-          <ul>
-            <li>Semantic HTML5 &amp; CSS3</li>
-            <li>JavaScript interactive logic</li>
-            <li>Responsive viewport layouts</li>
-            <li>GitHub Pages deployment</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3>Interface &amp; Visual Design</h3>
-          <ul>
-            <li>HUD &amp; telemetry clarity</li>
-            <li>Atmospheric color grading</li>
-            <li>Visual feedback &amp; hit-state cues</li>
-            <li>Digital composition &amp; asset styling</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3>Production Discipline</h3>
-          <ul>
-            <li>Iterative playtesting &amp; tuning</li>
-            <li>Structured documentation</li>
-            <li>Competitive athletic focus</li>
-            <li>Cross-disciplinary adaptability</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Works -->
-    <section id="projects">
-      <span class="section-label">Selected Works</span>
-      <h2>Interactive Projects</h2>
-
-      <!-- Overview Index: Names & Icons Only -->
-      <div class="project-index">
-        <a href="#project-corner-to-empire" class="index-tile">
-          <div class="project-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <div class="index-tile-title">CORNER TO EMPIRE</div>
-        </a>
-
-        <a href="#project-midnight-coast" class="index-tile">
-          <div class="project-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="22" y1="12" x2="18" y2="12"></line>
-              <line x1="6" y1="12" x2="2" y2="12"></line>
-              <line x1="12" y1="6" x2="12" y2="2"></line>
-              <line x1="12" y1="22" x2="12" y2="18"></line>
-            </svg>
-          </div>
-          <div class="index-tile-title">Midnight Coast: Harbor Patrol</div>
-        </a>
-      </div>
-
-      <!-- Detailed Project Breakdown 1 -->
-      <article id="project-corner-to-empire" class="project-detail">
-        <div class="project-header">
-          <div class="project-title-group">
-            <div class="project-icon" aria-hidden="true">
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-title">
+            <div class="icon-box" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
+                <circle cx="13.5" cy="6.5" r=".5"></circle>
+                <circle cx="17.5" cy="10.5" r=".5"></circle>
+                <circle cx="8.5" cy="7.5" r=".5"></circle>
+                <circle cx="6.5" cy="12.5" r=".5"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
               </svg>
             </div>
-            <h3>CORNER TO EMPIRE</h3>
+            <h3>ChromaGrade — Browser Color Grading Studio</h3>
           </div>
-          <a href="#documentation" class="btn-link">View Visual Documentation</a>
+          <span class="badge-featured">Live Interactive App</span>
         </div>
-        <div class="project-body">
-          <p>
-            A multi-component browser game structured around strategic resource growth, progression systems, and clear interface hierarchy. Designed to translate complex state tracking into an accessible, self-contained web application without external engine overhead.
-          </p>
-          <div class="spec-list">
-            <div class="spec-item">
-              <span>Architecture</span>
-              <p>Modular HTML5 / JS State Engine</p>
+
+        <p class="project-desc">
+          A real-time browser color grading web application built for adjusting exposure, contrast, saturation, temperature, and cinematic LUT presets directly in the browser—with support for uploading any local photo to test grades live.
+        </p>
+
+        <div class="demo-wrapper">
+          <div class="demo-bar">
+            <span><strong>Interactive Demo</strong> — Adjust sliders, test presets, or upload an image</span>
+            <button type="button" class="preset-btn" id="reset-grade">Reset</button>
+          </div>
+          <div class="grader-grid">
+            <div class="grader-preview">
+              <canvas id="grade-canvas" width="640" height="380"></canvas>
             </div>
-            <div class="spec-item">
-              <span>Design Focus</span>
-              <p>Progression Systems &amp; UI Clarity</p>
-            </div>
-            <div class="spec-item">
-              <span>Status</span>
-              <p>Playable Multi-Component Build</p>
+            <div class="grader-controls">
+              <div class="control-group">
+                <label>Exposure <span id="val-exp">100%</span></label>
+                <input type="range" id="ctrl-exp" min="60" max="150" value="100">
+              </div>
+              <div class="control-group">
+                <label>Contrast <span id="val-con">105%</span></label>
+                <input type="range" id="ctrl-con" min="60" max="160" value="105">
+              </div>
+              <div class="control-group">
+                <label>Saturation <span id="val-sat">110%</span></label>
+                <input type="range" id="ctrl-sat" min="0" max="180" value="110">
+              </div>
+              <div class="control-group">
+                <label>Warmth / Tint <span id="val-warm">0</span></label>
+                <input type="range" id="ctrl-warm" min="-40" max="40" value="0">
+              </div>
+              <div>
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-preset="cinema">Teal &amp; Orange</button>
+                  <button type="button" class="preset-btn" data-preset="noir">Midnight Noir</button>
+                  <button type="button" class="preset-btn" data-preset="golden">Golden Hour</button>
+                </div>
+              </div>
+              <label class="upload-label">
+                Upload Your Own Photo
+                <input type="file" id="upload-photo" accept="image/*">
+              </label>
             </div>
           </div>
         </div>
       </article>
+    </section>
 
-      <!-- Detailed Project Breakdown 2 -->
-      <article id="project-midnight-coast" class="project-detail">
-        <div class="project-header">
-          <div class="project-title-group">
-            <div class="project-icon" aria-hidden="true">
+    <!-- Playable Game Demos -->
+    <section id="games">
+      <span class="section-label">Interactive Builds</span>
+      <h2>Playable Browser Games</h2>
+
+      <!-- Game 1: Midnight Coast: Harbor Patrol -->
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-title">
+            <div class="icon-box" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="22" y1="12" x2="18" y2="12"></line>
@@ -656,138 +528,242 @@
             </div>
             <h3>Midnight Coast: Harbor Patrol</h3>
           </div>
-          <a href="./harbor-patrol.html" class="btn-link">Launch Playable Build</a>
+          <a href="./harbor-patrol.html" target="_blank" rel="noopener" class="btn-link">Open Fullscreen</a>
         </div>
-        <div class="project-body">
-          <p>
-            An atmospheric coastal patrol shooter built around a structured 75-second, three-phase round. Players intercept incoming smuggler skiffs, collect gold supply barrels for hull repair or rapid-fire upgrades, and avoid crimson danger mines—supported by visual hit-flash cues, water-plume particle effects, and automated reload timing.
-          </p>
-          <div class="spec-list">
-            <div class="spec-item">
-              <span>Pacing Structure</span>
-              <p>75-Second Three-Phase Escalation</p>
+
+        <p class="project-desc">
+          A 75-second, three-phase coastal patrol arcade shooter. Intercept incoming smuggler skiffs, collect gold supply barrels for hull repair or rapid-fire upgrades, and avoid crimson mines—complete with hit-flash feedback and water-plume particle effects.
+        </p>
+
+        <div class="demo-wrapper">
+          <div class="demo-bar">
+            <span><strong>Live Playable Build</strong> — Click inside the frame to play</span>
+            <span>HTML5 Canvas / JS</span>
+          </div>
+          <iframe class="demo-iframe" src="./harbor-patrol.html" title="Midnight Coast: Harbor Patrol Playable Demo" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <!-- Game 2: CORNER TO EMPIRE -->
+      <article class="project-card">
+        <div class="project-top">
+          <div class="project-title">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
             </div>
-            <div class="spec-item">
-              <span>Visual Direction</span>
-              <p>Nocturnal Coastal Atmosphere &amp; Particle Cues</p>
+            <h3>CORNER TO EMPIRE</h3>
+          </div>
+          <span class="badge-featured">Interactive Prototype</span>
+        </div>
+
+        <p class="project-desc">
+          A browser-based strategy and progression game centered on resource management, territory expansion, and real-time economy upgrades built with clean, responsive web UI components.
+        </p>
+
+        <div class="demo-wrapper">
+          <div class="demo-bar">
+            <span><strong>Interactive Mini-Demo</strong> — Manage cash flow, upgrade corners, and expand</span>
+            <span>JavaScript State Engine</span>
+          </div>
+          <div style="padding: 1.75rem; background: #0D1626;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+              <div style="background: #162238; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <div style="font-size: 0.75rem; color: #42C8FF; text-transform: uppercase; font-weight: 600;">Capital</div>
+                <div id="cte-cash" style="font-size: 1.4rem; font-weight: 700; font-family: 'Poppins', sans-serif;">$250</div>
+              </div>
+              <div style="background: #162238; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <div style="font-size: 0.75rem; color: #42C8FF; text-transform: uppercase; font-weight: 600;">Income / Sec</div>
+                <div id="cte-rate" style="font-size: 1.4rem; font-weight: 700; font-family: 'Poppins', sans-serif;">$15/s</div>
+              </div>
+              <div style="background: #162238; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <div style="font-size: 0.75rem; color: #42C8FF; text-transform: uppercase; font-weight: 600;">Tier</div>
+                <div id="cte-tier" style="font-size: 1.4rem; font-weight: 700; font-family: 'Poppins', sans-serif;">Street Corner</div>
+              </div>
             </div>
-            <div class="spec-item">
-              <span>Core Mechanics</span>
-              <p>Target Prioritization &amp; Risk/Reward Pickups</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+              <button type="button" id="cte-collect" class="btn-link" style="background: #42C8FF; color: #0B1220; cursor: pointer;">Collect Revenue (+$25)</button>
+              <button type="button" id="cte-upgrade" class="btn-link" style="cursor: pointer;">Upgrade Operations ($100)</button>
+              <button type="button" id="cte-expand" class="btn-link" style="cursor: pointer;">Expand Territory ($400)</button>
             </div>
           </div>
         </div>
       </article>
     </section>
-
-    <!-- Dedicated Visual Documentation & Build Captures Section -->
-    <section id="documentation">
-      <span class="section-label">Interface &amp; Build Captures</span>
-      <h2>Visual Documentation</h2>
-      <p class="gallery-intro">
-        Captured interface layouts, in-engine lighting states, and gameplay telemetry across both interactive builds.
-      </p>
-
-      <div class="gallery-grid" id="screenshot-gallery">
-        <article class="gallery-card">
-          <div class="gallery-frame" data-bases="screenshot1,screenshot-1,cte1,corner-to-empire-1">
-            <div class="frame-fallback">
-              <span class="frame-fallback-badge">CORNER TO EMPIRE</span>
-              <p>Management Dashboard &amp; Progression HUD</p>
-            </div>
-          </div>
-          <div class="gallery-caption">
-            <h3>CORNER TO EMPIRE — Core Interface</h3>
-            <p>Primary resource management view highlighting clean typography, state indicators, and player progression controls.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card">
-          <div class="gallery-frame" data-bases="screenshot2,screenshot-2,cte2,corner-to-empire-2">
-            <div class="frame-fallback">
-              <span class="frame-fallback-badge">CORNER TO EMPIRE</span>
-              <p>Expansion Mechanics &amp; Economy Scaling</p>
-            </div>
-          </div>
-          <div class="gallery-caption">
-            <h3>CORNER TO EMPIRE — System Scaling</h3>
-            <p>Multi-component upgrade structure balancing real-time feedback with accessible visual hierarchy.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card">
-          <div class="gallery-frame" data-bases="screenshot3,screenshot-3,harbor1,harbor-patrol-1">
-            <div class="frame-fallback">
-              <span class="frame-fallback-badge">Midnight Coast: Harbor Patrol</span>
-              <p>Nocturnal Harbor Lighting &amp; Target Silhouettes</p>
-            </div>
-          </div>
-          <div class="gallery-caption">
-            <h3>Midnight Coast — Coastal Atmosphere</h3>
-            <p>High-contrast maritime environment contrasting dark harbor waters against illuminated skiffs, supply barrels, and crimson mines.</p>
-          </div>
-        </article>
-
-        <article class="gallery-card">
-          <div class="gallery-frame" data-bases="screenshot4,screenshot-4,harbor2,harbor-patrol-2">
-            <div class="frame-fallback">
-              <span class="frame-fallback-badge">Midnight Coast: Harbor Patrol</span>
-              <p>75-Second Round Telemetry &amp; Hit Feedback</p>
-            </div>
-          </div>
-          <div class="gallery-caption">
-            <h3>Midnight Coast — Active Combat Telemetry</h3>
-            <p>Phase timer, hull integrity indicators, and responsive water-plume particle effects during peak wave escalation.</p>
-          </div>
-        </article>
-      </div>
-    </section>
   </main>
 
   <footer id="contact">
     <div class="footer-inner">
-      <div class="footer-info">
-        <h3>Arnaldeep Singh</h3>
-        <p>Independent Game &amp; Interactive Media Developer &bull; Prospective Interactive Media Design Student</p>
-      </div>
       <div>
-        <a href="mailto:arnalbrar10@gmail.com" class="contact-email">arnalbrar10@gmail.com</a>
+        <strong style="font-family: 'Poppins', sans-serif; font-size: 1.1rem;">Arnaldeep Singh</strong>
+        <p>Independent Game &amp; Web Developer</p>
       </div>
+      <a href="mailto:arnalbrar10@gmail.com" class="contact-email">arnalbrar10@gmail.com</a>
     </div>
   </footer>
 
   <script>
-    // Automatically loads uploaded repository screenshots if present without broken image icons
+    // 1. Live Color Grading Engine
     (function () {
-      const extensions = ['png', 'jpg', 'jpeg', 'webp'];
-      const frames = document.querySelectorAll('.gallery-frame[data-bases]');
+      const canvas = document.getElementById('grade-canvas');
+      const ctx = canvas.getContext('2d');
+      const exp = document.getElementById('ctrl-exp');
+      const con = document.getElementById('ctrl-con');
+      const sat = document.getElementById('ctrl-sat');
+      const warm = document.getElementById('ctrl-warm');
+      const upload = document.getElementById('upload-photo');
 
-      frames.forEach(function (frame) {
-        const bases = frame.getAttribute('data-bases').split(',');
-        const candidates = [];
-        bases.forEach(function (base) {
-          extensions.forEach(function (ext) {
-            candidates.push('./' + base.trim() + '.' + ext);
-          });
-        });
+      let customImage = null;
 
-        let index = 0;
-        function tryNext() {
-          if (index >= candidates.length) return;
-          const img = new Image();
-          img.onload = function () {
-            img.alt = frame.querySelector('.frame-fallback p').textContent;
-            frame.innerHTML = '';
-            frame.appendChild(img);
-          };
-          img.onerror = function () {
-            index++;
-            tryNext();
-          };
-          img.src = candidates[index];
+      function drawSampleScene() {
+        const w = canvas.width;
+        const h = canvas.height;
+        // Sky gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+        sky.addColorStop(0, '#0F2544');
+        sky.addColorStop(0.55, '#1E5B7A');
+        sky.addColorStop(1, '#F39C6B');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sun glow
+        const sun = ctx.createRadialGradient(w * 0.72, h * 0.52, 8, w * 0.72, h * 0.52, 130);
+        sun.addColorStop(0, 'rgba(255, 238, 190, 0.95)');
+        sun.addColorStop(0.4, 'rgba(255, 175, 105, 0.45)');
+        sun.addColorStop(1, 'rgba(255, 175, 105, 0)');
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, w, h);
+
+        // Distant skyline silhouettes
+        ctx.fillStyle = '#101B2E';
+        const buildings = [
+          [30, 170, 45, 80], [82, 145, 38, 105], [128, 160, 52, 90],
+          [190, 130, 42, 120], [240, 155, 60, 95], [315, 140, 48, 110],
+          [375, 165, 55, 85], [510, 150, 44, 100], [562, 135, 50, 115]
+        ];
+        buildings.forEach(([x, y, bw, bh]) => ctx.fillRect(x, y, bw, bh));
+
+        // Water reflection
+        const sea = ctx.createLinearGradient(0, h * 0.64, 0, h);
+        sea.addColorStop(0, '#133352');
+        sea.addColorStop(1, '#081220');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, h * 0.64, w, h * 0.36);
+
+        // Water highlights
+        ctx.fillStyle = 'rgba(255, 200, 140, 0.25)';
+        for (let i = 0; i < 14; i++) {
+          ctx.fillRect(w * 0.64 + (i % 3) * 14, h * 0.66 + i * 9, 75 - i * 3, 2);
         }
+      }
 
-        tryNext();
+      function render() {
+        document.getElementById('val-exp').textContent = exp.value + '%';
+        document.getElementById('val-con').textContent = con.value + '%';
+        document.getElementById('val-sat').textContent = sat.value + '%';
+        document.getElementById('val-warm').textContent = warm.value;
+
+        ctx.save();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.filter = `brightness(${exp.value}%) contrast(${con.value}%) saturate(${sat.value}%)`;
+
+        if (customImage) {
+          const scale = Math.max(canvas.width / customImage.width, canvas.height / customImage.height);
+          const iw = customImage.width * scale;
+          const ih = customImage.height * scale;
+          ctx.drawImage(customImage, (canvas.width - iw) / 2, (canvas.height - ih) / 2, iw, ih);
+        } else {
+          drawSampleScene();
+        }
+        ctx.restore();
+
+        // Warmth / Cool tint overlay
+        const wVal = parseInt(warm.value, 10);
+        if (wVal !== 0) {
+          ctx.fillStyle = wVal > 0
+            ? `rgba(255, 155, 60, ${Math.abs(wVal) / 180})`
+            : `rgba(50, 170, 255, ${Math.abs(wVal) / 180})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      [exp, con, sat, warm].forEach(el => el.addEventListener('input', render));
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-preset');
+          if (p === 'cinema') { exp.value = 102; con.value = 122; sat.value = 125; warm.value = -12; }
+          if (p === 'noir')   { exp.value = 95;  con.value = 140; sat.value = 15;  warm.value = -8; }
+          if (p === 'golden') { exp.value = 108; con.value = 112; sat.value = 130; warm.value = 26; }
+          render();
+        });
+      });
+
+      document.getElementById('reset-grade').addEventListener('click', () => {
+        exp.value = 100; con.value = 105; sat.value = 110; warm.value = 0;
+        render();
+      });
+
+      upload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => { customImage = img; render(); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      render();
+    })();
+
+    // 2. CORNER TO EMPIRE Interactive Economy Demo
+    (function () {
+      let cash = 250;
+      let rate = 15;
+      let level = 1;
+      const tiers = ['Street Corner', 'Local District', 'Harbor Syndicate', 'Metro Empire'];
+
+      const cashEl = document.getElementById('cte-cash');
+      const rateEl = document.getElementById('cte-rate');
+      const tierEl = document.getElementById('cte-tier');
+
+      function updateUI() {
+        cashEl.textContent = '$' + Math.floor(cash).toLocaleString();
+        rateEl.textContent = '$' + rate + '/s';
+        tierEl.textContent = tiers[Math.min(level - 1, tiers.length - 1)];
+      }
+
+      setInterval(() => {
+        cash += rate / 5;
+        updateUI();
+      }, 200);
+
+      document.getElementById('cte-collect').addEventListener('click', () => {
+        cash += 25;
+        updateUI();
+      });
+
+      document.getElementById('cte-upgrade').addEventListener('click', () => {
+        if (cash >= 100) {
+          cash -= 100;
+          rate += 20;
+          updateUI();
+        }
+      });
+
+      document.getElementById('cte-expand').addEventListener('click', () => {
+        if (cash >= 400) {
+          cash -= 400;
+          level += 1;
+          rate += 65;
+          updateUI();
+        }
       });
     })();
   </script>
