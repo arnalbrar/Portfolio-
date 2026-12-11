@@ -167,7 +167,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 2rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.75rem;
     }
 
     .project-card:last-child {
@@ -219,36 +219,56 @@
       border-radius: 5px;
     }
 
-    .btn-link {
-      display: inline-block;
-      padding: 0.5rem 1.1rem;
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.35rem;
+      background: var(--accent);
       border: 1px solid var(--accent);
-      color: var(--accent);
+      color: var(--bg-primary);
       text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       border-radius: 6px;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-link:hover {
-      background: var(--accent);
-      color: var(--bg-primary);
+    .btn-play:hover {
+      background: #67d4ff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(66, 200, 255, 0.28);
     }
 
     .project-desc {
       color: var(--text-secondary);
       font-size: 0.96rem;
-      margin-bottom: 1.5rem;
       max-width: 780px;
     }
 
-    /* Embedded Live Demos */
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .game-meta strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Color Grading Interactive Studio */
     .demo-wrapper {
       background: var(--bg-primary);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       overflow: hidden;
+      margin-top: 1.5rem;
     }
 
     .demo-bar {
@@ -267,15 +287,6 @@
       font-weight: 600;
     }
 
-    .demo-iframe {
-      width: 100%;
-      height: 520px;
-      border: none;
-      display: block;
-      background: #070C16;
-    }
-
-    /* Color Grading Interactive Studio */
     .grader-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -404,9 +415,6 @@
       nav {
         display: none;
       }
-      .demo-iframe {
-        height: 440px;
-      }
     }
   </style>
 </head>
@@ -416,8 +424,8 @@
     <div class="nav-container">
       <a href="#" class="brand">ARNALDEEP<span>.</span></a>
       <nav>
-        <a href="#work">Featured Work</a>
-        <a href="#games">Game Demos</a>
+        <a href="#work">Color Grading App</a>
+        <a href="#games">Games</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -462,12 +470,12 @@
         </div>
 
         <p class="project-desc">
-          A real-time browser color grading web application built for adjusting exposure, contrast, saturation, temperature, and cinematic LUT presets directly in the browser—with support for uploading any local photo to test grades live.
+          A real-time browser color grading web application built for adjusting exposure, contrast, saturation, temperature, and cinematic presets directly in the browser—with support for uploading any local photo to test grades live.
         </p>
 
         <div class="demo-wrapper">
           <div class="demo-bar">
-            <span><strong>Interactive Demo</strong> — Adjust sliders, test presets, or upload an image</span>
+            <span><strong>Interactive Studio</strong> — Adjust sliders, test presets, or upload an image</span>
             <button type="button" class="preset-btn" id="reset-grade">Reset</button>
           </div>
           <div class="grader-grid">
@@ -508,10 +516,10 @@
       </article>
     </section>
 
-    <!-- Playable Game Demos -->
+    <!-- Browser Games -->
     <section id="games">
-      <span class="section-label">Interactive Builds</span>
-      <h2>Playable Browser Games</h2>
+      <span class="section-label">Browser Games</span>
+      <h2>Playable Games</h2>
 
       <!-- Game 1: Midnight Coast: Harbor Patrol -->
       <article class="project-card">
@@ -528,19 +536,20 @@
             </div>
             <h3>Midnight Coast: Harbor Patrol</h3>
           </div>
-          <a href="./harbor-patrol.html" target="_blank" rel="noopener" class="btn-link">Open Fullscreen</a>
+          <a href="./harbor-patrol.html" class="btn-play">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Play Game
+          </a>
         </div>
 
         <p class="project-desc">
           A 75-second, three-phase coastal patrol arcade shooter. Intercept incoming smuggler skiffs, collect gold supply barrels for hull repair or rapid-fire upgrades, and avoid crimson mines—complete with hit-flash feedback and water-plume particle effects.
         </p>
 
-        <div class="demo-wrapper">
-          <div class="demo-bar">
-            <span><strong>Live Playable Build</strong> — Click inside the frame to play</span>
-            <span>HTML5 Canvas / JS</span>
-          </div>
-          <iframe class="demo-iframe" src="./harbor-patrol.html" title="Midnight Coast: Harbor Patrol Playable Demo" loading="lazy"></iframe>
+        <div class="game-meta">
+          <div><strong>Format:</strong> Fullscreen Browser Game</div>
+          <div><strong>Controls:</strong> Mouse / Touch Aim &amp; Fire</div>
+          <div><strong>Tech:</strong> HTML5 Canvas &amp; JavaScript</div>
         </div>
       </article>
 
@@ -557,39 +566,20 @@
             </div>
             <h3>CORNER TO EMPIRE</h3>
           </div>
-          <span class="badge-featured">Interactive Prototype</span>
+          <a href="./corner-to-empire.html" class="btn-play" id="cte-play-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Play Game
+          </a>
         </div>
 
         <p class="project-desc">
           A browser-based strategy and progression game centered on resource management, territory expansion, and real-time economy upgrades built with clean, responsive web UI components.
         </p>
 
-        <div class="demo-wrapper">
-          <div class="demo-bar">
-            <span><strong>Interactive Mini-Demo</strong> — Manage cash flow, upgrade corners, and expand</span>
-            <span>JavaScript State Engine</span>
-          </div>
-          <div style="padding: 1.75rem; background: #0D1626;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-              <div style="background: #162238; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
-                <div style="font-size: 0.75rem; color: #42C8FF; text-transform: uppercase; font-weight: 600;">Capital</div>
-                <div id="cte-cash" style="font-size: 1.4rem; font-weight: 700; font-family: 'Poppins', sans-serif;">$250</div>
-              </div>
-              <div style="background: #162238; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
-                <div style="font-size: 0.75rem; color: #42C8FF; text-transform: uppercase; font-weight: 600;">Income / Sec</div>
-                <div id="cte-rate" style="font-size: 1.4rem; font-weight: 700; font-family: 'Poppins', sans-serif;">$15/s</div>
-              </div>
-              <div style="background: #162238; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
-                <div style="font-size: 0.75rem; color: #42C8FF; text-transform: uppercase; font-weight: 600;">Tier</div>
-                <div id="cte-tier" style="font-size: 1.4rem; font-weight: 700; font-family: 'Poppins', sans-serif;">Street Corner</div>
-              </div>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-              <button type="button" id="cte-collect" class="btn-link" style="background: #42C8FF; color: #0B1220; cursor: pointer;">Collect Revenue (+$25)</button>
-              <button type="button" id="cte-upgrade" class="btn-link" style="cursor: pointer;">Upgrade Operations ($100)</button>
-              <button type="button" id="cte-expand" class="btn-link" style="cursor: pointer;">Expand Territory ($400)</button>
-            </div>
-          </div>
+        <div class="game-meta">
+          <div><strong>Format:</strong> Fullscreen Browser Game</div>
+          <div><strong>Genre:</strong> Strategy &amp; Resource Progression</div>
+          <div><strong>Tech:</strong> HTML5 / CSS3 / JavaScript</div>
         </div>
       </article>
     </section>
@@ -606,7 +596,7 @@
   </footer>
 
   <script>
-    // 1. Live Color Grading Engine
+    // Live Color Grading Engine
     (function () {
       const canvas = document.getElementById('grade-canvas');
       const ctx = canvas.getContext('2d');
@@ -621,7 +611,6 @@
       function drawSampleScene() {
         const w = canvas.width;
         const h = canvas.height;
-        // Sky gradient
         const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65);
         sky.addColorStop(0, '#0F2544');
         sky.addColorStop(0.55, '#1E5B7A');
@@ -629,7 +618,6 @@
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, h);
 
-        // Sun glow
         const sun = ctx.createRadialGradient(w * 0.72, h * 0.52, 8, w * 0.72, h * 0.52, 130);
         sun.addColorStop(0, 'rgba(255, 238, 190, 0.95)');
         sun.addColorStop(0.4, 'rgba(255, 175, 105, 0.45)');
@@ -637,7 +625,6 @@
         ctx.fillStyle = sun;
         ctx.fillRect(0, 0, w, h);
 
-        // Distant skyline silhouettes
         ctx.fillStyle = '#101B2E';
         const buildings = [
           [30, 170, 45, 80], [82, 145, 38, 105], [128, 160, 52, 90],
@@ -646,14 +633,12 @@
         ];
         buildings.forEach(([x, y, bw, bh]) => ctx.fillRect(x, y, bw, bh));
 
-        // Water reflection
         const sea = ctx.createLinearGradient(0, h * 0.64, 0, h);
         sea.addColorStop(0, '#133352');
         sea.addColorStop(1, '#081220');
         ctx.fillStyle = sea;
         ctx.fillRect(0, h * 0.64, w, h * 0.36);
 
-        // Water highlights
         ctx.fillStyle = 'rgba(255, 200, 140, 0.25)';
         for (let i = 0; i < 14; i++) {
           ctx.fillRect(w * 0.64 + (i % 3) * 14, h * 0.66 + i * 9, 75 - i * 3, 2);
@@ -680,7 +665,6 @@
         }
         ctx.restore();
 
-        // Warmth / Cool tint overlay
         const wVal = parseInt(warm.value, 10);
         if (wVal !== 0) {
           ctx.fillStyle = wVal > 0
@@ -720,51 +704,6 @@
       });
 
       render();
-    })();
-
-    // 2. CORNER TO EMPIRE Interactive Economy Demo
-    (function () {
-      let cash = 250;
-      let rate = 15;
-      let level = 1;
-      const tiers = ['Street Corner', 'Local District', 'Harbor Syndicate', 'Metro Empire'];
-
-      const cashEl = document.getElementById('cte-cash');
-      const rateEl = document.getElementById('cte-rate');
-      const tierEl = document.getElementById('cte-tier');
-
-      function updateUI() {
-        cashEl.textContent = '$' + Math.floor(cash).toLocaleString();
-        rateEl.textContent = '$' + rate + '/s';
-        tierEl.textContent = tiers[Math.min(level - 1, tiers.length - 1)];
-      }
-
-      setInterval(() => {
-        cash += rate / 5;
-        updateUI();
-      }, 200);
-
-      document.getElementById('cte-collect').addEventListener('click', () => {
-        cash += 25;
-        updateUI();
-      });
-
-      document.getElementById('cte-upgrade').addEventListener('click', () => {
-        if (cash >= 100) {
-          cash -= 100;
-          rate += 20;
-          updateUI();
-        }
-      });
-
-      document.getElementById('cte-expand').addEventListener('click', () => {
-        if (cash >= 400) {
-          cash -= 400;
-          level += 1;
-          rate += 65;
-          updateUI();
-        }
-      });
     })();
   </script>
 
