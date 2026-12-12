@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnaldeep Singh | Independent Game &amp; Web Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <title>Arnaldeep Singh — Interactive Media &amp; Web Developer</title>
   <style>
     :root {
-      --bg-page: #F8FAFC;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --accent: #0F766E;
-      --accent-hover: #115E59;
-      --accent-soft: #CCFBF1;
-      --border: #E2E8F0;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f5;
+      --text: #14181f;
+      --muted: #525b68;
+      --border: #dfe4ec;
+      --accent: #1d3557;
+      --accent-hover: #142640;
+      --radius: 10px;
     }
 
     * {
@@ -26,79 +23,93 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.02em;
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* Top Navigation */
+    /* Header / Nav */
     header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
     }
 
     .nav-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
     }
 
     .brand {
       font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text-main);
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
       text-decoration: none;
-    }
-
-    .brand span {
-      color: var(--accent);
     }
 
     nav {
       display: flex;
-      gap: 1.75rem;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     nav a {
-      color: var(--text-muted);
+      color: var(--muted);
       text-decoration: none;
       font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
+      font-weight: 500;
     }
 
     nav a:hover {
-      color: var(--accent);
+      color: var(--text);
     }
 
-    /* Container */
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--border);
     }
 
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Sections */
     section {
-      padding: 4rem 0;
+      padding: 44px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -106,641 +117,543 @@
       border-bottom: none;
     }
 
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
 
     h2 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      color: var(--text-main);
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
     }
 
-    /* Bio Data & Introduction */
-    .bio-section {
-      padding: 4.5rem 0 4rem;
+    .section-note {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    .bio-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .bio-header h1 {
-      font-size: clamp(2.1rem, 4vw, 2.85rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 0.6rem;
-    }
-
-    .bio-role {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .bio-text {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      max-width: 780px;
-      margin-bottom: 1.25rem;
-    }
-
-    .bio-grid {
+    /* Project Cards */
+    .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-      padding: 1.5rem;
-      background: var(--bg-surface);
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
+      padding: 24px;
     }
 
-    .bio-item span {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .bio-item strong {
-      font-size: 0.96rem;
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.4rem;
-    }
-
-    .skill-box h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--accent-soft);
-    }
-
-    .skill-box ul {
-      list-style: none;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .skill-box li {
-      margin-bottom: 0.4rem;
-      padding-left: 1rem;
-      position: relative;
-    }
-
-    .skill-box li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
-    }
-
-    /* Projects List & Details */
-    .project-list {
+    .project-top {
       display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .project-row {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 1.5rem;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
-    .project-info {
-      flex: 1 1 540px;
+    .project-title {
+      font-size: 1.18rem;
+      font-weight: 700;
     }
 
     .project-tag {
-      display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.25rem 0.65rem;
-      border-radius: 5px;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-info h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-info p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .tech-line {
-      font-size: 0.85rem;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .project-action {
-      display: flex;
-      align-items: center;
-      align-self: center;
-    }
-
-    .btn-open {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.35rem;
-      background: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 7px;
-      white-space: nowrap;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-open:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Ordered Project Showcase with Screenshots */
-    .showcase-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2.5rem;
-    }
-
-    .showcase-item {
-      background: var(--bg-surface);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .showcase-header {
-      padding: 1.25rem 1.75rem;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+      max-width: 740px;
+    }
+
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      gap: 10px;
       align-items: center;
-      gap: 1rem;
     }
 
-    .showcase-header h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .showcase-header span {
-      font-size: 0.85rem;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .screenshot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      padding: 1.5rem 1.75rem;
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .shot-box {
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Inline Preview / Tool Panel */
+    .preview-box {
+      margin-top: 18px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      background: var(--surface-subtle);
       overflow: hidden;
-      background: var(--bg-subtle);
+      display: none;
     }
 
-    .shot-box img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+    .preview-box.open {
       display: block;
     }
 
-    .shot-placeholder {
-      aspect-ratio: 16 / 9;
+    .preview-toolbar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
-    .shot-caption {
-      padding: 0.75rem 1rem;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--text-muted);
+    .close-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .screenshot-frame {
+      padding: 20px;
+    }
+
+    .screenshot-mock {
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #10141a;
+      color: #e6edf5;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .swatch {
+      height: 36px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tool-workspace {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grade-canvas {
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #2b3a55 0%, #8d5b4c 55%, #e3b23c 100%);
+      min-height: 190px;
+      padding: 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: filter 0.12s ease;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
     }
 
     /* Contact */
     .contact-card {
-      background: var(--bg-surface);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
+      border-radius: var(--radius);
+      padding: 24px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .contact-card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 560px;
-      margin-top: 0.35rem;
-    }
-
-    .email-link {
-      display: inline-block;
-      padding: 0.75rem 1.4rem;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      color: var(--accent);
+    .contact-email {
       font-weight: 600;
-      font-size: 1rem;
+      color: var(--accent);
       text-decoration: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .email-link:hover {
-      border-color: var(--accent);
     }
 
     footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      color: var(--text-muted);
+      padding: 24px 0 36px;
       font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-      background: var(--bg-surface);
+      color: var(--muted);
     }
 
-    @media (max-width: 640px) {
-      nav {
-        gap: 1rem;
-      }
-      nav a {
-        font-size: 0.85rem;
-      }
-      .project-action {
-        width: 100%;
-      }
-      .btn-open {
-        width: 100%;
-        justify-content: center;
+    @media (max-width: 720px) {
+      .screenshot-mock,
+      .tool-workspace {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation -->
   <header>
-    <div class="nav-inner">
-      <a href="#bio" class="brand">Arnaldeep Singh<span>.</span></a>
-      <nav>
-        <a href="#bio">Bio</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#showcase">Screenshots</a>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Arnaldeep Singh</a>
+      <nav aria-label="Primary">
+        <a href="#corner-to-empire">CORNER TO EMPIRE</a>
+        <a href="#harbor-patrol">Harbor Patrol</a>
+        <a href="#chromagrad">Color Grading App</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- 1. Bio Data -->
-    <section id="bio" class="bio-section">
-      <div class="bio-header">
-        <span class="section-eyebrow">Portfolio</span>
-        <h1>Arnaldeep Singh</h1>
-        <div class="bio-role">Independent Game &amp; Web Developer</div>
+  <main id="top">
+    <div class="container">
+      <div class="hero">
+        <div class="eyebrow">Portfolio · Interactive Media &amp; Web Development</div>
+        <h1>Interactive Games, Visual Tools &amp; Web Applications</h1>
+        <p>
+          Selected projects by Arnaldeep Singh—focused on gameplay systems, browser interactivity, and visual media tools.
+        </p>
       </div>
 
-      <p class="bio-text">
-        I am an independent browser-game and web developer focused on building playable interactive games, responsive websites, and browser-based creative utilities. My work started through hands-on experimentation with game mechanics, visual pacing, and interface clarity using HTML5, CSS, and JavaScript.
-      </p>
-      <p class="bio-text">
-        Designing complete interactive loops and visual tools—such as real-time color grading interfaces, motion graphics sandboxes, and arcade harbor games—naturally sparked my deeper interest in interactive media design, digital visual storytelling, and user-centered web architecture.
-      </p>
-
-      <div class="bio-grid">
-        <div class="bio-item">
-          <span>Full Name</span>
-          <strong>Arnaldeep Singh</strong>
+      <!-- CORNER TO EMPIRE -->
+      <section id="corner-to-empire">
+        <div class="section-header">
+          <h2>CORNER TO EMPIRE</h2>
+          <span class="section-note">Simulation &amp; Strategy</span>
         </div>
-        <div class="bio-item">
-          <span>Role</span>
-          <strong>Independent Game &amp; Web Developer</strong>
-        </div>
-        <div class="bio-item">
-          <span>Core Focus</span>
-          <strong>Browser Games, Web Apps &amp; Interactive Media</strong>
-        </div>
-        <div class="bio-item">
-          <span>Contact Email</span>
-          <strong>arnalbrar10@gmail.com</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Skills -->
-    <section id="skills">
-      <span class="section-eyebrow">Capabilities</span>
-      <h2>Technical &amp; Creative Skills</h2>
-
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h3>Game Development</h3>
-          <ul>
-            <li>HTML5 Canvas game loops</li>
-            <li>Round pacing &amp; wave escalation</li>
-            <li>Collision &amp; projectile mechanics</li>
-            <li>Visual hit-flash &amp; particle cues</li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <h3>Web Development</h3>
-          <ul>
-            <li>Semantic HTML5 &amp; modern CSS3</li>
-            <li>Interactive JavaScript logic</li>
-            <li>Responsive mobile &amp; desktop UI</li>
-            <li>GitHub Pages deployment</li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <h3>Interactive Media &amp; Visual Tools</h3>
-          <ul>
-            <li>Real-time browser color grading</li>
-            <li>Kinetic typography &amp; motion systems</li>
-            <li>Web Audio synthesizer feedback</li>
-            <li>Clean HUD &amp; telemetry layout</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Project Details + Buttons to Open on Separate Screen -->
-    <section id="projects">
-      <span class="section-eyebrow">Selected Work</span>
-      <h2>Projects</h2>
-
-      <div class="project-list">
-        <!-- Project 1 -->
-        <article class="project-row">
-          <div class="project-info">
-            <span class="project-tag">01 &bull; Browser Arcade Game</span>
-            <h3>Midnight Coast: Harbor Patrol</h3>
-            <p>
-              A 75-second, three-phase coastal defense shooter set in a nocturnal harbor. Players intercept incoming smuggler skiffs, collect gold supply barrels for hull repair or rapid-fire upgrades, and avoid crimson hazard mines with responsive water-plume particles and hit-flash feedback.
-            </p>
-            <div class="tech-line">Technologies: HTML5 Canvas, CSS3, JavaScript</div>
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">CORNER TO EMPIRE</div>
+            <span class="project-tag">AI Studio Build</span>
           </div>
-          <div class="project-action">
-            <a href="./harbor-patrol.html" target="_blank" rel="noopener" class="btn-open">
-              Open Game &nearr;
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-row">
-          <div class="project-info">
-            <span class="project-tag">02 &bull; Strategy &amp; Progression Game</span>
-            <h3>CORNER TO EMPIRE</h3>
-            <p>
-              A multi-component browser strategy game focused on resource management, territory expansion, and structured progression tiers. Built with a clean interface layout that keeps real-time economy decisions clear and accessible.
-            </p>
-            <div class="tech-line">Technologies: HTML5, CSS3, Modular JavaScript</div>
-          </div>
-          <div class="project-action">
-            <a href="./corner-to-empire.html" target="_blank" rel="noopener" class="btn-open">
-              Open Game &nearr;
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-row">
-          <div class="project-info">
-            <span class="project-tag">03 &bull; Web Utility Application</span>
-            <h3>Color Grading App</h3>
-            <p>
-              A browser-based photo color grading utility designed for adjusting exposure, contrast, saturation, warmth, and tonal presets directly in the browser without external desktop software.
-            </p>
-            <div class="tech-line">Technologies: HTML5 Canvas API, CSS Filters, JavaScript</div>
-          </div>
-          <div class="project-action">
-            <a href="#showcase-color-grading" class="btn-open">
-              View Screenshots &darr;
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-row">
-          <div class="project-info">
-            <span class="project-tag">04 &bull; Interactive Motion &amp; Sound Lab</span>
-            <h3>PulseFrame — Motion &amp; Audio-Visual Canvas</h3>
-            <p>
-              An interactive motion graphics and Web Audio playground exploring kinetic wave grids, harmonic orbits, and responsive kinetic typography with real-time tempo, amplitude, and color palette controls plus PNG frame export.
-            </p>
-            <div class="tech-line">Technologies: HTML5 Canvas, Web Audio API, JavaScript</div>
-          </div>
-          <div class="project-action">
-            <a href="./pulseframe.html" target="_blank" rel="noopener" class="btn-open">
-              Open App &nearr;
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. Ordered Project Showcase with Screenshots -->
-    <section id="showcase">
-      <span class="section-eyebrow">Visual Overview</span>
-      <h2>Project Showcase &amp; Screenshots</h2>
-
-      <div class="showcase-list">
-        <!-- Showcase 1 -->
-        <article class="showcase-item" id="showcase-harbor">
-          <div class="showcase-header">
-            <h3>1. Midnight Coast: Harbor Patrol</h3>
-            <span>75-Second Three-Phase Patrol Shooter</span>
-          </div>
-          <div class="screenshot-grid">
-            <div class="shot-box" data-files="harbor1">
-              <div class="shot-placeholder">Upload harbor1.png to display</div>
-              <div class="shot-caption">Main harbor patrol viewport showing incoming skiffs, supply barrels, and round timer.</div>
-            </div>
-            <div class="shot-box" data-files="harbor2">
-              <div class="shot-placeholder">Upload harbor2.png to display</div>
-              <div class="shot-caption">Active combat phase featuring water-plume impacts, hazard mines, and hull telemetry.</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Showcase 2 -->
-        <article class="showcase-item" id="showcase-cte">
-          <div class="showcase-header">
-            <h3>2. CORNER TO EMPIRE</h3>
-            <span>Resource Management &amp; Expansion</span>
-          </div>
-          <div class="screenshot-grid">
-            <div class="shot-box" data-files="cte1">
-              <div class="shot-placeholder">Upload cte1.png to display</div>
-              <div class="shot-caption">Primary interface tracking capital, income rates, and progression milestones.</div>
-            </div>
-            <div class="shot-box" data-files="cte2">
-              <div class="shot-placeholder">Upload cte2.png to display</div>
-              <div class="shot-caption">Territory upgrade structure and real-time economy balancing controls.</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Showcase 3 -->
-        <article class="showcase-item" id="showcase-color-grading">
-          <div class="showcase-header">
-            <h3>3. Color Grading App</h3>
-            <span>Browser Image &amp; Tone Adjustment Tool</span>
-          </div>
-          <div class="screenshot-grid">
-            <div class="shot-box" data-files="color1">
-              <div class="shot-placeholder">Upload color1.png to display</div>
-              <div class="shot-caption">Real-time exposure, contrast, and color temperature controls in the browser.</div>
-            </div>
-            <div class="shot-box" data-files="color2">
-              <div class="shot-placeholder">Upload color2.png to display</div>
-              <div class="shot-caption">Side-by-side tonal preset application for quick visual styling.</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Showcase 4 -->
-        <article class="showcase-item" id="showcase-pulseframe">
-          <div class="showcase-header">
-            <h3>4. PulseFrame — Motion &amp; Audio-Visual Lab</h3>
-            <span>Interactive Motion Graphics &amp; Web Audio</span>
-          </div>
-          <div class="screenshot-grid">
-            <div class="shot-box" data-files="pulse1">
-              <div class="shot-placeholder">Upload pulse1.png to display</div>
-              <div class="shot-caption">Kinetic wave grid responding to cursor ripples and real-time tempo controls.</div>
-            </div>
-            <div class="shot-box" data-files="pulse2">
-              <div class="shot-placeholder">Upload pulse2.png to display</div>
-              <div class="shot-caption">Typographic pulse mode with multi-layered motion trails and palette presets.</div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 5. Contact Section -->
-    <section id="contact">
-      <span class="section-eyebrow">Get In Touch</span>
-      <h2>Contact</h2>
-
-      <div class="contact-card">
-        <div>
-          <h3>Arnaldeep Singh</h3>
-          <p>
-            For inquiries regarding my browser games, web development projects, or interactive media work, feel free to reach out directly via email.
+          <p class="project-desc">
+            Build and expand a business operation from the ground up with inventory, pricing, progression, and management decisions.
           </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="https://corner-to-empire.ai.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Play Game
+            </a>
+          </div>
         </div>
-        <a href="mailto:arnalbrar10@gmail.com" class="email-link">arnalbrar10@gmail.com</a>
-      </div>
-    </section>
+      </section>
+
+      <!-- MIDNIGHT COAST: HARBOR PATROL -->
+      <section id="harbor-patrol">
+        <div class="section-header">
+          <h2>Midnight Coast: Harbor Patrol</h2>
+          <span class="section-note">Arcade Maritime Action</span>
+        </div>
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Midnight Coast: Harbor Patrol</div>
+            <span class="project-tag">Browser Game</span>
+          </div>
+          <p class="project-desc">
+            Three-phase coastal patrol challenge featuring supply targets, hazard mines, and responsive hit and miss feedback.
+          </p>
+          <div class="actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="togglePanel('harbor-preview')"
+            >
+              Project Overview
+            </button>
+          </div>
+          <div id="harbor-preview" class="preview-box">
+            <div class="preview-toolbar">
+              <span>Midnight Coast: Harbor Patrol — Details</span>
+              <button type="button" class="close-btn" onclick="togglePanel('harbor-preview')">Close</button>
+            </div>
+            <div class="screenshot-frame">
+              <p style="font-size: 0.9rem; color: var(--muted);">
+                Timed 75-second patrol structure across escalating harbor waves with clear target and hazard indicators.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLOR GRADING APP -->
+      <section id="chromagrad">
+        <div class="section-header">
+          <h2>ChromaGrade — Color Grading App</h2>
+          <span class="section-note">Visual Media Utility</span>
+        </div>
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">ChromaGrade (Color Grading App)</div>
+            <span class="project-tag">Interactive Tool</span>
+          </div>
+          <p class="project-desc">
+            Browser-based color grading utility for adjusting exposure, contrast, saturation, and warmth on visual frames in real time.
+          </p>
+          <div class="actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="openColorTool()"
+            >
+              Launch Tool
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="openScreenshotView()"
+            >
+              Show Screenshot
+            </button>
+          </div>
+
+          <!-- Launch Tool Panel -->
+          <div id="color-tool-panel" class="preview-box">
+            <div class="preview-toolbar">
+              <span>ChromaGrade — Live Color Grading Workspace</span>
+              <button type="button" class="close-btn" onclick="closePanel('color-tool-panel')">Close</button>
+            </div>
+            <div class="tool-workspace">
+              <div id="grade-preview-frame" class="grade-canvas">
+                <div>
+                  <div style="font-size: 0.78rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.06em;">
+                    Live Frame Monitor
+                  </div>
+                  <div style="font-size: 1.15rem; font-weight: 700; margin-top: 4px;">
+                    Sample Scene — Tone &amp; Grade Preview
+                  </div>
+                </div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">
+                  Adjust sliders on the right to test real-time grading filters.
+                </div>
+              </div>
+
+              <div class="controls-panel">
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <label for="brightness-range">Exposure / Brightness</label>
+                    <span id="brightness-val">100%</span>
+                  </div>
+                  <input id="brightness-range" type="range" min="60" max="140" value="100" oninput="updateGrade()" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <label for="contrast-range">Contrast</label>
+                    <span id="contrast-val">100%</span>
+                  </div>
+                  <input id="contrast-range" type="range" min="60" max="150" value="100" oninput="updateGrade()" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <label for="saturate-range">Saturation</label>
+                    <span id="saturate-val">100%</span>
+                  </div>
+                  <input id="saturate-range" type="range" min="0" max="180" value="100" oninput="updateGrade()" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <label for="hue-range">Color Shift (Hue)</label>
+                    <span id="hue-val">0deg</span>
+                  </div>
+                  <input id="hue-range" type="range" min="-45" max="45" value="0" oninput="updateGrade()" />
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="resetGrade()">
+                  Reset Grade
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Show Screenshot Panel -->
+          <div id="color-screenshot-panel" class="preview-box">
+            <div class="preview-toolbar">
+              <span>ChromaGrade — Interface Screenshot</span>
+              <button type="button" class="close-btn" onclick="closePanel('color-screenshot-panel')">Close</button>
+            </div>
+            <div class="screenshot-frame">
+              <div class="screenshot-mock">
+                <div>
+                  <div style="font-size: 0.78rem; color: #9fb0c7; margin-bottom: 6px;">SCREENSHOT VIEW</div>
+                  <div style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">
+                    Color Grading Interface Snapshot
+                  </div>
+                  <p style="font-size: 0.86rem; color: #c5d1e0;">
+                    Displays tonal balance, shadow/highlight response, and color harmony swatches.
+                  </p>
+                  <div class="swatch-strip">
+                    <div class="swatch" style="background: #1b263b;"></div>
+                    <div class="swatch" style="background: #415a77;"></div>
+                    <div class="swatch" style="background: #c97b63;"></div>
+                    <div class="swatch" style="background: #e9c46a;"></div>
+                  </div>
+                </div>
+                <div style="background: #181e27; border: 1px solid #2a3444; border-radius: 6px; padding: 14px; font-size: 0.84rem;">
+                  <div style="font-weight: 600; margin-bottom: 8px;">Grading Parameters</div>
+                  <div>Lift / Shadows: Balanced</div>
+                  <div>Gamma / Midtones: Neutral</div>
+                  <div>Gain / Highlights: Controlled</div>
+                  <div>Saturation: Calibrated</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <span class="section-note">Direct Inquiries</span>
+        </div>
+        <div class="contact-card">
+          <div>
+            <div style="font-weight: 700; margin-bottom: 4px;">Arnaldeep Singh</div>
+            <div style="font-size: 0.92rem; color: var(--muted);">
+              For portfolio, project, or collaboration inquiries:
+              <a class="contact-email" href="mailto:arnalbrar10@gmail.com">arnalbrar10@gmail.com</a>
+            </div>
+          </div>
+          <a class="btn btn-secondary" href="mailto:arnalbrar10@gmail.com">Send Email</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
-    &copy; 2026 Arnaldeep Singh &bull; Independent Game &amp; Web Developer
+    <div class="container">
+      Arnaldeep Singh · Portfolio
+    </div>
   </footer>
 
   <script>
-    // Automatically loads matching screenshot images from your repository
-    (function () {
-      const exts = ['png', 'jpg', 'jpeg', 'webp'];
-      document.querySelectorAll('.shot-box[data-files]').forEach(function (box) {
-        const names = box.getAttribute('data-files').split(',');
-        const queue = [];
-        names.forEach(function (n) {
-          exts.forEach(function (ext) {
-            queue.push('./' + n.trim() + '.' + ext);
-          });
-        });
+    function openPanel(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
 
-        let idx = 0;
-        function loadNext() {
-          if (idx >= queue.length) return;
-          const img = new Image();
-          img.onload = function () {
-            const placeholder = box.querySelector('.shot-placeholder');
-            if (placeholder) {
-              img.alt = box.querySelector('.shot-caption').textContent;
-              box.replaceChild(img, placeholder);
-            }
-          };
-          img.onerror = function () {
-            idx++;
-            loadNext();
-          };
-          img.src = queue[idx];
-        }
-        loadNext();
-      });
-    })();
+    function closePanel(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function openColorTool() {
+      closePanel('color-screenshot-panel');
+      openPanel('color-tool-panel');
+      updateGrade();
+      document.getElementById('color-tool-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function openScreenshotView() {
+      closePanel('color-tool-panel');
+      openPanel('color-screenshot-panel');
+      document.getElementById('color-screenshot-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function updateGrade() {
+      const b = document.getElementById('brightness-range').value;
+      const c = document.getElementById('contrast-range').value;
+      const s = document.getElementById('saturate-range').value;
+      const h = document.getElementById('hue-range').value;
+
+      document.getElementById('brightness-val').textContent = b + '%';
+      document.getElementById('contrast-val').textContent = c + '%';
+      document.getElementById('saturate-val').textContent = s + '%';
+      document.getElementById('hue-val').textContent = h + 'deg';
+
+      const frame = document.getElementById('grade-preview-frame');
+      frame.style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) hue-rotate(${h}deg)`;
+    }
+
+    function resetGrade() {
+      document.getElementById('brightness-range').value = 100;
+      document.getElementById('contrast-range').value = 100;
+      document.getElementById('saturate-range').value = 100;
+      document.getElementById('hue-range').value = 0;
+      updateGrade();
+    }
   </script>
-
 </body>
 </html>
