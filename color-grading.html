@@ -1,29 +1,927 @@
-<!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FrameGrade — Interactive Photo & Color Studio</title>
-    <meta
-      name="description"
-      content="Interactive HTML5 Canvas photo and color grading studio with procedural scenes, real-time tone controls, split-screen comparison, and multimodal look matching."
-    />
-    <meta property="og:title" content="FrameGrade — Interactive Photo & Color Studio" />
-    <meta
-      property="og:description"
-      content="Interactive HTML5 Canvas photo and color grading studio with procedural scenes, real-time tone controls, split-screen comparison, and multimodal look matching."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#0F172A] text-[#F8FAFC] antialiased selection:bg-[#38BDF8]/30 selection:text-[#F8FAFC]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaGrade — Browser Color Grading Studio</title>
+  <style>
+    :root {
+      --bg-primary: #0f1115;
+      --bg-panel: #161920;
+      --bg-elevated: #1e222b;
+      --border: #2a2f3c;
+      --text-primary: #f1f3f5;
+      --text-secondary: #9aa2b1;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      height: 56px;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, .file-btn {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover, .file-btn:hover {
+      background-color: #262b36;
+      border-color: #3a4152;
+    }
+
+    button.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .viewport {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #090a0d;
+      position: relative;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .canvas-container {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border);
+      background-image: 
+        linear-gradient(45deg, #14171f 25%, transparent 25%), 
+        linear-gradient(-45deg, #14171f 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #14171f 75%), 
+        linear-gradient(-45deg, transparent 75%, #14171f 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 110px);
+      object-fit: contain;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 40px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background-color: var(--bg-panel);
+      max-width: 400px;
+    }
+
+    .empty-state h3 {
+      color: var(--text-primary);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .compare-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 17, 21, 0.85);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      pointer-events: none;
+      display: none;
+    }
+
+    .sidebar {
+      width: 320px;
+      background-color: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .panel-section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      justify-content: center;
+      font-size: 12px;
+      padding: 8px 10px;
+      background-color: var(--bg-elevated);
+    }
+
+    .preset-btn.active {
+      border-color: var(--accent);
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #fff;
+    }
+
+    .control-group {
+      margin-bottom: 14px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .control-value {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .control-value:hover {
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--bg-elevated);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      cursor: pointer;
+      border: 2px solid var(--bg-panel);
+      box-shadow: 0 0 0 1px var(--border);
+      transition: transform 0.1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: var(--accent);
+    }
+
+    .histogram-box {
+      width: 100%;
+      height: 75px;
+      background-color: #0c0e12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    #histogramCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .workspace {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: 45vh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      canvas {
+        max-height: calc(55vh - 80px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>ChromaGrade</span>
+    </div>
+    <div class="header-actions">
+      <label class="file-btn" for="imageLoader">Upload Image</label>
+      <input type="file" id="imageLoader" accept="image/*" />
+      <button id="compareBtn" disabled title="Hold to view original">Hold to Compare</button>
+      <button id="resetBtn" disabled>Reset</button>
+      <button id="exportBtn" class="primary" disabled>Export PNG</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="viewport" id="dropZone">
+      <div class="empty-state" id="emptyState">
+        <h3>Load an Image to Grade</h3>
+        <p>Upload a JPEG, PNG, or WebP file, or drag and drop an image directly onto the workspace.</p>
+        <label class="file-btn primary" for="imageLoader" style="background: var(--accent); border-color: var(--accent);">Select Photo</label>
+      </div>
+
+      <div class="canvas-container" id="canvasContainer" style="display: none;">
+        <div class="compare-badge" id="compareBadge">Original</div>
+        <canvas id="mainCanvas"></canvas>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="panel-section">
+        <div class="section-title">RGB Histogram</div>
+        <div class="histogram-box">
+          <canvas id="histogramCanvas" width="280" height="75"></canvas>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">Film & Look Presets</div>
+        <div class="presets-grid">
+          <button class="preset-btn active" data-preset="neutral">Neutral</button>
+          <button class="preset-btn" data-preset="tealOrange">Teal & Orange</button>
+          <button class="preset-btn" data-preset="kodakPortra">Warm Film</button>
+          <button class="preset-btn" data-preset="bleachBypass">Bleach Bypass</button>
+          <button class="preset-btn" data-preset="moodyNoir">Noir B&W</button>
+          <button class="preset-btn" data-preset="cyberNight">Cool Night</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">Light & Tone</div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Exposure</span>
+            <span class="control-value" id="val-exposure">0</span>
+          </div>
+          <input type="range" id="exposure" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Contrast</span>
+            <span class="control-value" id="val-contrast">0</span>
+          </div>
+          <input type="range" id="contrast" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Highlights</span>
+            <span class="control-value" id="val-highlights">0</span>
+          </div>
+          <input type="range" id="highlights" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Shadows</span>
+            <span class="control-value" id="val-shadows">0</span>
+          </div>
+          <input type="range" id="shadows" min="-100" max="100" value="0" />
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">Color & Balance</div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Temperature</span>
+            <span class="control-value" id="val-temperature">0</span>
+          </div>
+          <input type="range" id="temperature" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Tint</span>
+            <span class="control-value" id="val-tint">0</span>
+          </div>
+          <input type="range" id="tint" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Saturation</span>
+            <span class="control-value" id="val-saturation">0</span>
+          </div>
+          <input type="range" id="saturation" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Vibrance</span>
+            <span class="control-value" id="val-vibrance">0</span>
+          </div>
+          <input type="range" id="vibrance" min="-100" max="100" value="0" />
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">Creative Grading</div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Shadow Teal / Warm Split</span>
+            <span class="control-value" id="val-splitTone">0</span>
+          </div>
+          <input type="range" id="splitTone" min="-100" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Film Fade (Black Point)</span>
+            <span class="control-value" id="val-fade">0</span>
+          </div>
+          <input type="range" id="fade" min="0" max="100" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Vignette</span>
+            <span class="control-value" id="val-vignette">0</span>
+          </div>
+          <input type="range" id="vignette" min="0" max="100" value="0" />
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const imageLoader = document.getElementById('imageLoader');
+    const mainCanvas = document.getElementById('mainCanvas');
+    const ctx = mainCanvas.getContext('2d', { willReadFrequently: true });
+    const histCanvas = document.getElementById('histogramCanvas');
+    const histCtx = histCanvas.getContext('2d');
+
+    const emptyState = document.getElementById('emptyState');
+    const canvasContainer = document.getElementById('canvasContainer');
+    const dropZone = document.getElementById('dropZone');
+    const compareBtn = document.getElementById('compareBtn');
+    const compareBadge = document.getElementById('compareBadge');
+    const resetBtn = document.getElementById('resetBtn');
+    const exportBtn = document.getElementById('exportBtn');
+
+    let originalImage = null;
+    let originalImageData = null;
+    let isComparing = false;
+    let renderQueued = false;
+
+    const defaultState = {
+      exposure: 0,
+      contrast: 0,
+      highlights: 0,
+      shadows: 0,
+      temperature: 0,
+      tint: 0,
+      saturation: 0,
+      vibrance: 0,
+      splitTone: 0,
+      fade: 0,
+      vignette: 0
+    };
+
+    const state = { ...defaultState };
+
+    const presets = {
+      neutral: { ...defaultState },
+      tealOrange: {
+        exposure: 5,
+        contrast: 22,
+        highlights: -15,
+        shadows: 10,
+        temperature: 12,
+        tint: -4,
+        saturation: 10,
+        vibrance: 18,
+        splitTone: 45,
+        fade: 8,
+        vignette: 25
+      },
+      kodakPortra: {
+        exposure: 10,
+        contrast: -8,
+        highlights: -20,
+        shadows: 24,
+        temperature: 18,
+        tint: 8,
+        saturation: -6,
+        vibrance: 14,
+        splitTone: -12,
+        fade: 16,
+        vignette: 12
+      },
+      bleachBypass: {
+        exposure: -4,
+        contrast: 45,
+        highlights: 15,
+        shadows: -25,
+        temperature: -8,
+        tint: 0,
+        saturation: -48,
+        vibrance: -10,
+        splitTone: 15,
+        fade: 5,
+        vignette: 35
+      },
+      moodyNoir: {
+        exposure: -5,
+        contrast: 40,
+        highlights: 10,
+        shadows: -20,
+        temperature: 0,
+        tint: 0,
+        saturation: -100,
+        vibrance: 0,
+        splitTone: 0,
+        fade: 12,
+        vignette: 45
+      },
+      cyberNight: {
+        exposure: -6,
+        contrast: 28,
+        highlights: -10,
+        shadows: 15,
+        temperature: -32,
+        tint: 22,
+        saturation: 16,
+        vibrance: 24,
+        splitTone: 35,
+        fade: 10,
+        vignette: 30
+      }
+    };
+
+    // Bind Sliders
+    Object.keys(defaultState).forEach((key) => {
+      const slider = document.getElementById(key);
+      const valDisplay = document.getElementById(`val-${key}`);
+
+      slider.addEventListener('input', (e) => {
+        state[key] = parseFloat(e.target.value);
+        valDisplay.textContent = state[key];
+        clearActivePreset();
+        scheduleRender();
+      });
+
+      // Double-click value to reset single parameter
+      valDisplay.addEventListener('dblclick', () => {
+        state[key] = defaultState[key];
+        slider.value = defaultState[key];
+        valDisplay.textContent = defaultState[key];
+        scheduleRender();
+      });
+    });
+
+    // Bind Presets
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const presetName = btn.dataset.preset;
+        if (!presets[presetName]) return;
+
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        Object.assign(state, presets[presetName]);
+        syncSlidersToState();
+        scheduleRender();
+      });
+    });
+
+    function clearActivePreset() {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function syncSlidersToState() {
+      Object.keys(state).forEach((key) => {
+        const slider = document.getElementById(key);
+        const valDisplay = document.getElementById(`val-${key}`);
+        if (slider && valDisplay) {
+          slider.value = state[key];
+          valDisplay.textContent = state[key];
+        }
+      });
+    }
+
+    // Load Image Handler
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          setupCanvas(img);
+          emptyState.style.display = 'none';
+          canvasContainer.style.display = 'flex';
+          compareBtn.disabled = false;
+          resetBtn.disabled = false;
+          exportBtn.disabled = false;
+          scheduleRender();
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    imageLoader.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+
+    // Drag and Drop
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.style.backgroundColor = '#11141c';
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.style.backgroundColor = '#090a0d';
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.style.backgroundColor = '#090a0d';
+      if (e.dataTransfer.files.length) {
+        handleImageFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    function setupCanvas(img) {
+      // Cap working resolution for smooth real-time slider response while preserving quality
+      const maxDim = 2048;
+      let width = img.naturalWidth;
+      let height = img.naturalHeight;
+
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+
+      mainCanvas.width = width;
+      mainCanvas.height = height;
+      ctx.drawImage(img, 0, 0, width, height);
+      originalImageData = ctx.getImageData(0, 0, width, height);
+    }
+
+    function scheduleRender() {
+      if (!originalImageData || renderQueued) return;
+      renderQueued = true;
+      requestAnimationFrame(() => {
+        renderImage();
+        renderQueued = false;
+      });
+    }
+
+    function clamp(val) {
+      return val < 0 ? 0 : val > 255 ? 255 : val;
+    }
+
+    function renderImage() {
+      if (!originalImageData) return;
+
+      if (isComparing) {
+        ctx.putImageData(originalImageData, 0, 0);
+        drawHistogram(originalImageData.data);
+        return;
+      }
+
+      const width = mainCanvas.width;
+      const height = mainCanvas.height;
+      const src = originalImageData.data;
+      const output = ctx.createImageData(width, height);
+      const dst = output.data;
+
+      // Precalculate grading factors
+      const expMult = Math.pow(2, state.exposure / 50);
+      const contrastFactor = (259 * (state.contrast * 1.2 + 255)) / (255 * (259 - state.contrast * 1.2));
+      const tempShift = state.temperature * 0.65;
+      const tintShift = state.tint * 0.55;
+      const satFactor = 1 + state.saturation / 100;
+      const vibFactor = state.vibrance / 100;
+      const highFactor = state.highlights / 100;
+      const shadFactor = state.shadows / 100;
+      const split = state.splitTone / 100;
+      const fadeLift = state.fade * 0.45;
+      const vigStrength = (state.vignette / 100) * 0.85;
+
+      const halfW = width * 0.5;
+      const halfH = height * 0.5;
+      const maxDistSq = halfW * halfW + halfH * halfH;
+
+      for (let y = 0; y < height; y++) {
+        const dy = y - halfH;
+        const dySq = dy * dy;
+
+        for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4;
+
+          let r = src[i];
+          let g = src[i + 1];
+          let b = src[i + 2];
+
+          // 1. Exposure
+          r *= expMult;
+          g *= expMult;
+          b *= expMult;
+
+          // 2. White Balance (Temperature & Tint)
+          r += tempShift;
+          b -= tempShift;
+          g += tintShift;
+          r -= tintShift * 0.35;
+          b -= tintShift * 0.35;
+
+          // 3. Luminance-aware Shadows & Highlights
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          if (shadFactor !== 0) {
+            const shadowWeight = Math.pow(1 - Math.min(1, Math.max(0, lum)), 2);
+            const lift = shadFactor * 65 * shadowWeight;
+            r += lift;
+            g += lift;
+            b += lift;
+          }
+          if (highFactor !== 0) {
+            const highlightWeight = Math.pow(Math.min(1, Math.max(0, lum)), 2);
+            const recover = highFactor * 65 * highlightWeight;
+            r += recover;
+            g += recover;
+            b += recover;
+          }
+
+          // 4. Contrast
+          r = contrastFactor * (r - 128) + 128;
+          g = contrastFactor * (g - 128) + 128;
+          b = contrastFactor * (b - 128) + 128;
+
+          // 5. Split Toning (Teal Shadows / Warm Highlights)
+          if (split !== 0) {
+            const normLum = Math.min(1, Math.max(0, (0.299 * r + 0.587 * g + 0.114 * b) / 255));
+            const shadowMask = (1 - normLum) * split * 28;
+            const highMask = normLum * split * 28;
+
+            // Shadow shift (Teal when positive, Warm when negative)
+            r -= shadowMask * 0.7;
+            g += shadowMask * 0.25;
+            b += shadowMask * 0.8;
+
+            // Highlight shift (Warm amber when positive, Cool when negative)
+            r += highMask * 0.85;
+            g += highMask * 0.25;
+            b -= highMask * 0.75;
+          }
+
+          // 6. Vibrance & Saturation
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (vibFactor !== 0) {
+            const maxC = Math.max(r, g, b);
+            const minC = Math.min(r, g, b);
+            const currentSat = maxC > 0 ? (maxC - minC) / maxC : 0;
+            const vibAdjust = 1 + vibFactor * (1 - currentSat);
+            r = gray + (r - gray) * vibAdjust;
+            g = gray + (g - gray) * vibAdjust;
+            b = gray + (b - gray) * vibAdjust;
+          }
+
+          if (satFactor !== 1) {
+            r = gray + (r - gray) * satFactor;
+            g = gray + (g - gray) * satFactor;
+            b = gray + (b - gray) * satFactor;
+          }
+
+          // 7. Film Fade (Lift Black Point)
+          if (fadeLift > 0) {
+            const scale = (255 - fadeLift) / 255;
+            r = r * scale + fadeLift;
+            g = g * scale + fadeLift;
+            b = b * scale + fadeLift;
+          }
+
+          // 8. Radial Vignette
+          if (vigStrength > 0) {
+            const dx = x - halfW;
+            const distRatio = (dx * dx + dySq) / maxDistSq;
+            const vigFactor = 1 - vigStrength * Math.pow(distRatio, 1.35);
+            r *= vigFactor;
+            g *= vigFactor;
+            b *= vigFactor;
+          }
+
+          dst[i] = clamp(r);
+          dst[i + 1] = clamp(g);
+          dst[i + 2] = clamp(b);
+          dst[i + 3] = src[i + 3];
+        }
+      }
+
+      ctx.putImageData(output, 0, 0);
+      drawHistogram(dst);
+    }
+
+    function drawHistogram(data) {
+      const rHist = new Uint32Array(256);
+      const gHist = new Uint32Array(256);
+      const bHist = new Uint32Array(256);
+
+      // Sample every 4th pixel for real-time speed
+      for (let i = 0; i < data.length; i += 16) {
+        rHist[data[i]]++;
+        gHist[data[i + 1]]++;
+        bHist[data[i + 2]]++;
+      }
+
+      let maxVal = 1;
+      for (let i = 1; i < 255; i++) {
+        if (rHist[i] > maxVal) maxVal = rHist[i];
+        if (gHist[i] > maxVal) maxVal = gHist[i];
+        if (bHist[i] > maxVal) maxVal = bHist[i];
+      }
+
+      const w = histCanvas.width;
+      const h = histCanvas.height;
+      histCtx.clearRect(0, 0, w, h);
+      histCtx.globalCompositeOperation = 'screen';
+
+      const drawChannel = (hist, color) => {
+        histCtx.fillStyle = color;
+        histCtx.beginPath();
+        histCtx.moveTo(0, h);
+        for (let i = 0; i < 256; i++) {
+          const x = (i / 255) * w;
+          const barH = Math.min(h, (hist[i] / maxVal) * h);
+          histCtx.lineTo(x, h - barH);
+        }
+        histCtx.lineTo(w, h);
+        histCtx.closePath();
+        histCtx.fill();
+      };
+
+      drawChannel(rHist, 'rgba(239, 68, 68, 0.65)');
+      drawChannel(gHist, 'rgba(34, 197, 94, 0.65)');
+      drawChannel(bHist, 'rgba(59, 130, 246, 0.65)');
+      histCtx.globalCompositeOperation = 'source-over';
+    }
+
+    // Hold to Compare
+    const startCompare = () => {
+      if (!originalImageData) return;
+      isComparing = true;
+      compareBadge.style.display = 'block';
+      renderImage();
+    };
+
+    const endCompare = () => {
+      if (!isComparing) return;
+      isComparing = false;
+      compareBadge.style.display = 'none';
+      renderImage();
+    };
+
+    compareBtn.addEventListener('mousedown', startCompare);
+    compareBtn.addEventListener('mouseup', endCompare);
+    compareBtn.addEventListener('mouseleave', endCompare);
+    compareBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startCompare(); });
+    compareBtn.addEventListener('touchend', endCompare);
+
+    // Reset All
+    resetBtn.addEventListener('click', () => {
+      Object.assign(state, defaultState);
+      syncSlidersToState();
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-preset="neutral"]').classList.add('active');
+      scheduleRender();
+    });
+
+    // Export Full-Resolution PNG
+    exportBtn.addEventListener('click', () => {
+      if (!originalImage) return;
+      const link = document.createElement('a');
+      link.download = 'chromagrade-export.png';
+      link.href = mainCanvas.toDataURL('image/png', 1.0);
+      link.click();
+    });
+  </script>
+</body>
 </html>
