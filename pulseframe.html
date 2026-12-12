@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFrame — Interactive Motion &amp; Audio-Visual Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0F172A;
+      --bg-panel: #1E293B;
+      --bg-control: #0F172A;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent: #14B8A6;
+      --accent-hover: #0D9488;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      z-index: 10;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .title-group h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group span {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(20, 184, 166, 0.14);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      background: var(--bg-control);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #042F2E;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      position: relative;
+      background: #090E1A;
+      cursor: crosshair;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .sidebar {
+      width: 290px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .control-section h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      text-align: left;
+      background: var(--bg-control);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      border-color: var(--accent);
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .theme-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .theme-btn {
+      background: var(--bg-control);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slider-item {
+      margin-bottom: 0.85rem;
+    }
+
+    .slider-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .slider-label span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-control);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      .workspace {
+        flex-direction: column;
+      }
+      .canvas-stage {
+        height: 55vh;
+        min-height: 320px;
+      }
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-group">
+      <h1>PulseFrame</h1>
+      <span>Motion &amp; Sound Lab</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn" id="btn-audio">Sound: Off</button>
+      <button type="button" class="btn btn-primary" id="btn-export">Save Frame (.PNG)</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="canvas-stage" id="stage">
+      <canvas id="motion-canvas"></canvas>
+      <div class="stage-hint">Move cursor or tap &amp; drag across canvas to shape motion ripples</div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="control-section">
+        <h2>Motion System</h2>
+        <div class="pill-group" id="mode-group">
+          <button type="button" class="pill-btn active" data-mode="grid">Kinetic Wave Grid</button>
+          <button type="button" class="pill-btn" data-mode="orbit">Harmonic Orbit</button>
+          <button type="button" class="pill-btn" data-mode="type">Typographic Pulse</button>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h2>Color Palette</h2>
+        <div class="theme-row" id="theme-group">
+          <button type="button" class="theme-btn active" data-theme="teal">Deep Teal</button>
+          <button type="button" class="theme-btn" data-theme="amber">Warm Amber</button>
+          <button type="button" class="theme-btn" data-theme="mono">Editorial</button>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h2>Dynamics</h2>
+        <div class="slider-item">
+          <div class="slider-label">Tempo / Flow <span id="lbl-speed">1.0x</span></div>
+          <input type="range" id="ctrl-speed" min="20" max="240" value="100">
+        </div>
+        <div class="slider-item">
+          <div class="slider-label">Amplitude <span id="lbl-amp">65%</span></div>
+          <input type="range" id="ctrl-amp" min="15" max="130" value="65">
+        </div>
+        <div class="slider-item">
+          <div class="slider-label">Motion Trail <span id="lbl-trail">22%</span></div>
+          <input type="range" id="ctrl-trail" min="5" max="60" value="22">
+        </div>
+      </div>
+
+      <div class="control-section" id="type-control" style="display: none;">
+        <h2>Kinetic Headline</h2>
+        <input type="text" class="text-input" id="ctrl-word" maxlength="18" value="INTERACTIVE">
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('motion-canvas');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('stage');
+
+      const palettes = {
+        teal:  { bg: '#090E1A', primary: '#14B8A6', secondary: '#38BDF8', highlight: '#F8FAFC' },
+        amber: { bg: '#120D0A', primary: '#F59E0B', secondary: '#FB7185', highlight: '#FEF3C7' },
+        mono:  { bg: '#0B0F17', primary: '#E2E8F0', secondary: '#64748B', highlight: '#FFFFFF' }
+      };
+
+      let state = {
+        mode: 'grid',
+        theme: 'teal',
+        speed: 1.0,
+        amp: 0.65,
+        trail: 0.22,
+        word: 'INTERACTIVE',
+        time: 0,
+        pointerX: -999,
+        pointerY: -999,
+        pointerActive: false,
+        ripples: []
+      };
+
+      // Optional Web Audio Synthesizer
+      let audioCtx = null;
+      let audioEnabled = false;
+      let lastToneTime = 0;
+      const scaleNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+
+      function triggerTone(normX, normY) {
+        if (!audioEnabled) return;
+        const now = performance.now();
+        if (now - lastToneTime < 110) return;
+        lastToneTime = now;
+
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const idx = Math.min(scaleNotes.length - 1, Math.max(0, Math.floor(normX * scaleNotes.length)));
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(scaleNotes[idx] * (normY < 0.5 ? 1.5 : 1), audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.46);
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function addRipple(x, y) {
+        state.ripples.push({ x, y, radius: 4, alpha: 0.85 });
+        const rect = stage.getBoundingClientRect();
+        triggerTone(x / rect.width, y / rect.height);
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        const rect = stage.getBoundingClientRect();
+        state.pointerActive = true;
+        state.pointerX = e.clientX - rect.left;
+        state.pointerY = e.clientY - rect.top;
+        addRipple(state.pointerX, state.pointerY);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        state.pointerX = e.clientX - rect.left;
+        state.pointerY = e.clientY - rect.top;
+        if (state.pointerActive) {
+          addRipple(state.pointerX, state.pointerY);
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        state.pointerActive = false;
+      });
+
+      function drawGrid(w, h, pal) {
+        const spacing = 34;
+        const cols = Math.ceil(w / spacing) + 1;
+        const rows = Math.ceil(h / spacing) + 1;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const baseX = c * spacing;
+            const baseY = r * spacing;
+
+            const dx = baseX - state.pointerX;
+            const dy = baseY - state.pointerY;
+            const dist = Math.hypot(dx, dy);
+            const influence = Math.max(0, 1 - dist / 190);
+
+            const wave = Math.sin(c * 0.35 + state.time * 2.2) * Math.cos(r * 0.35 + state.time * 1.8);
+            const offsetX = wave * 10 * state.amp + (influence > 0 ? (dx / (dist || 1)) * influence * 26 : 0);
+            const offsetY = Math.sin(r * 0.4 + state.time * 2) * 10 * state.amp + (influence > 0 ? (dy / (dist || 1)) * influence * 26 : 0);
+
+            const radius = 2.2 + Math.abs(wave) * 2.8 * state.amp + influence * 4.5;
+
+            ctx.beginPath();
+            ctx.arc(baseX + offsetX, baseY + offsetY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = influence > 0.35 ? pal.highlight : (wave > 0 ? pal.primary : pal.secondary);
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawOrbit(w, h, pal) {
+        const cx = w / 2;
+        const cy = h / 2;
+        const maxR = Math.min(w, h) * 0.38;
+        const rings = 9;
+
+        for (let i = 1; i <= rings; i++) {
+          const ratio = i / rings;
+          const baseR = ratio * maxR;
+          const nodes = 10 + i * 4;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          for (let n = 0; n < nodes; n++) {
+            const angle = (n / nodes) * Math.PI * 2 + state.time * (i % 2 === 0 ? 0.6 : -0.5) * (1.2 - ratio * 0.5);
+            const pulse = Math.sin(state.time * 3 + i + n * 0.5) * 18 * state.amp;
+            const x = cx + Math.cos(angle) * (baseR + pulse);
+            const y = cy + Math.sin(angle) * (baseR + pulse);
+
+            const dist = Math.hypot(x - state.pointerX, y - state.pointerY);
+            const boost = Math.max(0, 1 - dist / 150);
+
+            ctx.beginPath();
+            ctx.arc(x, y, 2.5 + boost * 5, 0, Math.PI * 2);
+            ctx.fillStyle = boost > 0.3 ? pal.highlight : (i % 2 === 0 ? pal.primary : pal.secondary);
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawType(w, h, pal) {
+        const text = (state.word || 'INTERACTIVE').toUpperCase();
+        const layers = 7;
+        const fontSize = Math.max(28, Math.min(w / (text.length * 0.72), 86));
+
+        ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let i = layers - 1; i >= 0; i--) {
+          const phase = state.time * 2.4 - i * 0.28;
+          const offsetX = Math.sin(phase) * 28 * state.amp + ((state.pointerX > 0 ? state.pointerX - w / 2 : 0) * 0.04 * i);
+          const offsetY = Math.cos(phase * 0.9) * 18 * state.amp + ((state.pointerY > 0 ? state.pointerY - h / 2 : 0) * 0.04 * i);
+
+          ctx.fillStyle = i === 0 ? pal.highlight : (i % 2 === 0 ? pal.primary : pal.secondary);
+          ctx.globalAlpha = i === 0 ? 1 : Math.max(0.14, 0.65 - i * 0.08);
+          ctx.fillText(text, w / 2 + offsetX, h / 2 + offsetY);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function loop() {
+        const rect = stage.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const pal = palettes[state.theme];
+
+        ctx.fillStyle = pal.bg;
+        ctx.globalAlpha = state.trail;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
+
+        state.time += 0.016 * state.speed;
+
+        if (state.mode === 'grid') drawGrid(w, h, pal);
+        if (state.mode === 'orbit') drawOrbit(w, h, pal);
+        if (state.mode === 'type') drawType(w, h, pal);
+
+        // Render interactive ripples
+        for (let i = state.ripples.length - 1; i >= 0; i--) {
+          const rp = state.ripples[i];
+          rp.radius += 3.5;
+          rp.alpha -= 0.022;
+          if (rp.alpha <= 0) {
+            state.ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = pal.primary;
+          ctx.globalAlpha = rp.alpha;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      // UI Bindings
+      document.querySelectorAll('#mode-group .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mode-group .pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = btn.dataset.mode;
+          document.getElementById('type-control').style.display = state.mode === 'type' ? 'block' : 'none';
+        });
+      });
+
+      document.querySelectorAll('#theme-group .theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#theme-group .theme-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.theme = btn.dataset.theme;
+        });
+      });
+
+      document.getElementById('ctrl-speed').addEventListener('input', (e) => {
+        state.speed = e.target.value / 100;
+        document.getElementById('lbl-speed').textContent = state.speed.toFixed(1) + 'x';
+      });
+
+      document.getElementById('ctrl-amp').addEventListener('input', (e) => {
+        state.amp = e.target.value / 100;
+        document.getElementById('lbl-amp').textContent = e.target.value + '%';
+      });
+
+      document.getElementById('ctrl-trail').addEventListener('input', (e) => {
+        state.trail = e.target.value / 100;
+        document.getElementById('lbl-trail').textContent = e.target.value + '%';
+      });
+
+      document.getElementById('ctrl-word').addEventListener('input', (e) => {
+        state.word = e.target.value;
+      });
+
+      document.getElementById('btn-audio').addEventListener('click', (e) => {
+        audioEnabled = !audioEnabled;
+        e.target.textContent = audioEnabled ? 'Sound: On' : 'Sound: Off';
+        if (audioEnabled) triggerTone(0.5, 0.5);
+      });
+
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'pulseframe-capture.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      loop();
+    })();
+  </script>
+</body>
+  </html>
+  
